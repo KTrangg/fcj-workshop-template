@@ -1,59 +1,40 @@
 ---
 title: "Worklog Tuần 9"
-date: 2024-01-01
+date: 2026-11-13
 weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+Trong tuần 9 (09/11/2026 đến 13/11/2026), pipeline phát hành của Issue #14 được merge và CI bắt đầu test, build frontend ở mỗi lần push lên `develop`. Về phần mình, tôi bắt đầu làm mới giao diện web app cho FCAJ, trước tiên là trang landing. Phần việc này nằm trên nhánh local của tôi và được push lên ở tuần 11.
 
 ### Mục tiêu tuần 9:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Đồng bộ bản local với `develop` sau khi merge pipeline phát hành và đảm bảo frontend vẫn qua CI.
+* Hiểu job CI mới làm gì với bản build frontend.
+* Bắt đầu landing page FCAJ: bỏ các phần cũ của SEAL, thêm nhận diện mới và một mascot.
+* Cập nhật trang Our Team và About theo dự án FCAJ.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - PR #24 (phát hành AWS của Issue #14) được merge vào `develop` <br> - Pull `develop` và chạy test, build frontend trên máy trước khi làm giao diện mới | 09/11/2026 | 09/11/2026 | [Merge commit PR #24](https://github.com/nhatnhm1405/fcaj-hackathon-system/commit/3e2a5c2), [Vitest](https://vitest.dev/guide/) |
+| 3 | - Xem lại landing page và liệt kê phần cần bỏ: About, Sponsors, lời kêu gọi cuối trang và phần mô tả Events, timeline cũ <br> - Lên hướng cho một landing page gọn hơn với tên FCAJ và mascot hải cẩu | 10/11/2026 | 10/11/2026 | [LandingPage.tsx](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/main/front-end/src/seal-web/src/features/landing/LandingPage.tsx) |
+| 4 | - Đọc tài liệu CI mới: mỗi lần push `develop`, job `frontend` chạy test, build app và lưu `dist` thành artifact, sau đó job image chờ cả job backend và frontend thành công | 11/11/2026 | 11/11/2026 | [CI develop image build](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/main/docs/ci-develop-image-build.md), [Commit CI](https://github.com/nhatnhm1405/fcaj-hackathon-system/commit/ff36d57) |
+| 5 | - Làm mascot hải cẩu có tương tác (vuốt ve, nhấc lên và ném đi được) và nền lấp lánh cho landing page <br> - Viết một test Vitest nhỏ cho mascot | 12/11/2026 | 12/11/2026 | [SealMascot.tsx](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/main/front-end/src/seal-web/src/features/landing/SealMascot.tsx), [MDN Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events) |
+| 6 | - Cập nhật trang Our Team với thành viên, vai trò và avatar lấy từ GitHub, trang About theo dự án FCAJ <br> - Dùng mặt hải cẩu làm logo và favicon của trang | 13/11/2026 | 13/11/2026 | [TeamPage.tsx](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/main/front-end/src/seal-web/src/features/landing/TeamPage.tsx) |
 
 ### Kết quả đạt được tuần 9:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Nhánh local đã cập nhật theo pipeline phát hành, frontend qua test và build.
+* Hiểu rằng CI giờ kiểm tra frontend ở mỗi lần push, nên một test lỗi sẽ chặn bước build image của cả nhóm.
+* Hoàn thành bản đầu của landing page mới, mascot, trang Our Team và About trên nhánh của mình.
+* Các thay đổi này sau đó được push và merge trong PR #31 (xem [tuần 11]({{< relref "1-Worklog/1.11-Week11" >}})).
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Bài học rút ra:
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Vì CI chạy test frontend cho cả nhóm, tôi nên chạy `npm test` trước khi push chứ không phải sau.
+* Một chi tiết vui như mascot vẫn cần có test và không được che nội dung chính của trang.
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+<!-- [CẦN XÁC NHẬN: phần landing page được commit ngày 24/11, hãy kiểm tra lại những ngày bạn thật sự làm trong tuần này, rồi xóa dòng này.] -->

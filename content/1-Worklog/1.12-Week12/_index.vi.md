@@ -1,58 +1,34 @@
 ---
 title: "Worklog Tuần 12"
-date: 2024-01-01
+date: 2026-12-04
 weight: 12
 chapter: false
-pre: " <b> 1.12 </b> "
+pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+
+Tuần 12 (30/11/2026 đến 04/12/2026) diễn ra ngay sau hạn chót dự án ngày 29/11. Trang này ghi các việc **dự kiến** và sẽ được cập nhật kết quả thật vào cuối tuần.
+
+**Địa điểm văn phòng:** Bitexco Financial Tower, 2 Hải Triều, phường Sài Gòn, TP. Hồ Chí Minh.
 
 ### Mục tiêu tuần 12:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Kiểm tra frontend trên domain CloudFront với tài khoản thật của từng vai trò.
+* Tập dượt luồng demo từ phía coordinator bằng bộ chọn giai đoạn demo.
+* Chụp ảnh màn hình frontend cho workshop và báo cáo cuối kỳ.
+* Hoàn thiện báo cáo thực tập: worklog, tự đánh giá và chia sẻ.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc dự kiến:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Mở trang đã triển khai, kiểm tra landing page, đăng nhập và dashboard từng vai trò trên desktop và điện thoại <br> - Ghi lại lỗi bố cục hoặc route bị hỏng (fallback SPA) | 30/11/2026 | | [README infra/cloudfront](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/main/infra/cloudfront/README.md) |
+| 3 | - Tập dượt demo cùng nhóm: chuyển event demo qua từng giai đoạn và kiểm tra mỗi vai trò thấy gì | 01/12/2026 | | [Commit bộ chọn demo](https://github.com/nhatnhm1405/fcaj-hackathon-system/commit/16baf71) |
+| 4 | - Sửa các lỗi phát hiện khi tập dượt, mỗi lỗi một PR nhỏ | 02/12/2026 | | [Repository dự án](https://github.com/nhatnhm1405/fcaj-hackathon-system) |
+| 5 | - Chụp màn hình frontend (landing page, dashboard, các trạng thái AI Assist) cho workshop và báo cáo | 03/12/2026 | | [Workshop]({{< relref "5-Workshop" >}}) |
+| 6 | - Rà soát và hoàn thiện báo cáo thực tập | 04/12/2026 | | [Worklog]({{< relref "1-Worklog" >}}) |
 
-### Kết quả đạt được tuần 12:
+### Kết quả:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+Sẽ cập nhật vào cuối tuần.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+<!-- [CẦN CẬP NHẬT: điền ngày hoàn thành, kết quả và ngày lên văn phòng sau khi tuần kết thúc, rồi xóa dòng này.] -->

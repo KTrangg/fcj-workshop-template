@@ -1,57 +1,34 @@
 ---
 title: "Week 12 Worklog"
-date: 2024-01-01
+date: 2026-12-04
 weight: 12
 chapter: false
 pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+Week 12 (11/30/2026 to 12/04/2026) comes right after the project deadline on 11/29. This page lists the **planned** work and will be updated with real results at the end of the week.
+
+**Office location:** Bitexco Financial Tower, 2 Hai Trieu Street, Saigon Ward, Ho Chi Minh City.
 
 ### Week 12 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Check the frontend on the CloudFront domain with real accounts for each role.
+* Rehearse the demo flow from the coordinator side using the demo phase selector.
+* Collect screenshots of the frontend for the workshop and the final report.
+* Finish the internship report: worklog, self-assessment and feedback.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Planned tasks:
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Open the deployed site and check the landing page, login and each role dashboard on desktop and mobile <br> - Note any layout bug or broken route (SPA fallback) | 11/30/2026 | | [infra/cloudfront README](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/main/infra/cloudfront/README.md) |
+| 3 | - Rehearse the demo with the team: switch the demo event through each phase and check what every role sees | 12/01/2026 | | [Demo phase selector commit](https://github.com/nhatnhm1405/fcaj-hackathon-system/commit/16baf71) |
+| 4 | - Fix the issues found in the rehearsal, open a small PR for each fix | 12/02/2026 | | [Project repository](https://github.com/nhatnhm1405/fcaj-hackathon-system) |
+| 5 | - Take screenshots of the frontend (landing page, dashboards, AI Assist states) for the workshop and the report | 12/03/2026 | | [Workshop]({{< relref "5-Workshop" >}}) |
+| 6 | - Review and finish the internship report | 12/04/2026 | | [Worklog]({{< relref "1-Worklog" >}}) |
 
-### Week 12 Achievements:
+### Results:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+To be updated at the end of the week.
 
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+<!-- [TO UPDATE: fill in the completion dates, results and office days after the week ends, then remove this line.] -->

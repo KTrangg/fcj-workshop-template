@@ -53,7 +53,7 @@ The target architecture runs in **Asia Pacific (Singapore) ap-southeast-1**. The
 ### 3. Solution Architecture
 The platform uses a three-tier architecture (edge, application, data) inside one VPC `10.20.0.0/16` with public, private app and private DB subnets in two Availability Zones. Application services that do not need a VPC (S3, SQS, Lambda, SES) stay regional and are reached through IAM-authorised endpoints; the API reaches S3 through an **S3 Gateway Endpoint** so that file traffic does not pass through the NAT gateway.
 
-![SEAL AWS Architecture v3](/images/2-Proposal/seal-aws-architecture-v3.png)
+![SEAL AWS Architecture v3](/images/2-Proposal/seal-aws-architecture-v3.webp)
 
 **Request and data flows (numbers match the diagram)**
 

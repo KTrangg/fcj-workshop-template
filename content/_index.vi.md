@@ -1,6 +1,6 @@
 ---
 title: "Báo cáo thực tập"
-date: 2024-01-01
+date: 2026-11-29
 weight: 1
 chapter: false
 ---
@@ -8,6 +8,8 @@ chapter: false
 # Báo cáo thực tập
 ### Thông tin sinh viên:
 &emsp; **Họ và tên:** Nguyễn Huỳnh Khánh Trang
+
+&emsp; **Mã số sinh viên:** SE200942
 
 &emsp; **Số điện thoại:** 0961620684
 

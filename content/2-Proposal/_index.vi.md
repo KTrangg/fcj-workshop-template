@@ -53,7 +53,7 @@ Kiến trúc mục tiêu chạy tại **Asia Pacific (Singapore) ap-southeast-1*
 ### 3. Kiến trúc giải pháp
 Nền tảng dùng kiến trúc ba tầng (biên, ứng dụng, dữ liệu) trong một VPC `10.20.0.0/16` gồm public subnet, private app subnet và private DB subnet trên hai Availability Zone. Các dịch vụ ứng dụng không cần nằm trong VPC (S3, SQS, Lambda, SES) giữ ở cấp region và được truy cập qua endpoint có xác thực IAM; API truy cập S3 qua **S3 Gateway Endpoint** để lưu lượng file không đi qua NAT gateway.
 
-![SEAL AWS Architecture v3](/images/2-Proposal/seal-aws-architecture-v3.png)
+![SEAL AWS Architecture v3](/images/2-Proposal/seal-aws-architecture-v3.webp)
 
 **Luồng xử lý (số thứ tự khớp với sơ đồ)**
 

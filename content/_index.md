@@ -1,6 +1,6 @@
 ---
 title: "Internship Report"
-date: 2024-01-01
+date: 2026-11-29
 weight: 1
 chapter: false
 ---
@@ -10,6 +10,8 @@ chapter: false
 
 ### Student Information:
 &emsp; **Full Name:** Nguyen Huynh Khanh Trang
+
+&emsp; **Student ID:** SE200942
 
 &emsp; **Phone Number:** 0961620684
 
@@ -27,7 +29,9 @@ chapter: false
 
 &emsp; **Internship Duration:** From 14/09/2026 to 18/12/2026
 
-![Your profile picture](/images/avatar.png)
+<p align="center">
+  <img src="/images/avatar.jpg" alt="Profile photo of Nguyen Huynh Khanh Trang" width="220" style="border-radius: 8px;">
+</p>
 
 ### Report Content
 

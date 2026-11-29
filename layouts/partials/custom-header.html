@@ -1,0 +1,14 @@
+{{ if eq (lower .Section) "5-workshop" }}
+<style id="workshop-inline-code-style">
+  #body-inner :not(pre) > code {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    padding: 0;
+  }
+
+  #body-inner :not(pre) > code + .copy-to-clipboard {
+    display: none !important;
+  }
+</style>
+{{ end }}
