@@ -49,6 +49,24 @@ The Q&A part gave students and engineers in the room a chance to ask the speaker
 
 I was still in the AWS foundations phase at that time and had not started the team project. The chat made me look at the labs differently: not as a list of services to remember, but as practice for thinking about failure and scale. Later, when our team chose Multi-AZ for the contest season and a queue for the AI judge, I understood the reason behind those choices more easily.
 
+### Check-in photos
+
+![My check-in selfie with my teammate Nguyen Huynh Minh Nhat, with the Fireside Chat screen behind us.](/images/4-EventParticipated/4.4-Event4/check-in.jpg)
+
+*Check-in at the Fireside Chat with my teammate Nguyen Huynh Minh Nhat.*
+
+![The screen introducing Fireside chat with Dr. Werner Vogels on October 2, 2026.](/images/4-EventParticipated/4.4-Event4/event-screen.jpg)
+
+*The event screen before the session started.*
+
+![The room on the 26th floor of Bitexco Financial Tower, full of attendees.](/images/4-EventParticipated/4.4-Event4/venue.jpg)
+
+*The venue with FCAJ interns and other attendees.*
+
+![Dr. Werner Vogels and the hosts during the conversation on stage.](/images/4-EventParticipated/4.4-Event4/on-stage.jpg)
+
+*A moment from the conversation on stage.*
+
 ### Attendance proof
 
 ![My Luma registration for Fireside Chat with Dr. Werner, marked as attended.](/images/4-EventParticipated/4.4-Event4/luma-attended.jpg)

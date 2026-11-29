@@ -49,6 +49,24 @@ Phần hỏi đáp cho sinh viên và kỹ sư trong phòng cơ hội hỏi tr�
 
 Lúc đó tôi vẫn đang ở giai đoạn học nền tảng AWS và chưa bắt đầu dự án nhóm. Buổi chia sẻ khiến tôi nhìn các bài lab theo cách khác: không phải danh sách dịch vụ cần nhớ, mà là bài tập để suy nghĩ về lỗi và quy mô. Sau này, khi nhóm chọn Multi-AZ cho mùa thi và dùng hàng đợi cho phần AI chấm bài, tôi hiểu lý do của các lựa chọn đó dễ hơn.
 
+### Ảnh check-in
+
+![Ảnh selfie check-in của tôi cùng bạn cùng nhóm Nguyễn Huỳnh Minh Nhật, phía sau là màn hình Fireside Chat.](/images/4-EventParticipated/4.4-Event4/check-in.jpg)
+
+*Check-in tại Fireside Chat cùng bạn cùng nhóm Nguyễn Huỳnh Minh Nhật.*
+
+![Màn hình giới thiệu Fireside chat with Dr. Werner Vogels ngày 02/10/2026.](/images/4-EventParticipated/4.4-Event4/event-screen.jpg)
+
+*Màn hình sự kiện trước khi buổi chia sẻ bắt đầu.*
+
+![Phòng sự kiện tại tầng 26 Bitexco Financial Tower kín người tham dự.](/images/4-EventParticipated/4.4-Event4/venue.jpg)
+
+*Không gian sự kiện với các thực tập sinh FCAJ và khách tham dự.*
+
+![Dr. Werner Vogels và người dẫn chương trình trò chuyện trên sân khấu.](/images/4-EventParticipated/4.4-Event4/on-stage.jpg)
+
+*Một khoảnh khắc trong phần trò chuyện trên sân khấu.*
+
 ### Minh chứng tham dự
 
 ![Đăng ký Fireside Chat with Dr. Werner của tôi trên Luma, trạng thái đã tham dự.](/images/4-EventParticipated/4.4-Event4/luma-attended.jpg)
