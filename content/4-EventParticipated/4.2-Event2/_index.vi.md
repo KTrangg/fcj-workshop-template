@@ -16,7 +16,7 @@ pre: " <b> 4.2. </b> "
 | **Hình thức** | Watch party tại TP.HCM, theo dõi chương trình truyền trực tiếp từ Hà Nội |
 | **Địa điểm tham dự** | Tầng 26, Bitexco Financial Tower, 2 Hải Triều, phường Sài Gòn, TP.HCM |
 | **Vai trò** | Người tham dự |
-| **Nguồn sự kiện** | [AWS Cloud and AI Day Hanoi](https://aws.amazon.com/vi/events/cloud-day-hanoi/) · [Thông tin watch party](https://apj.awsevents.com/sites/aws-cloud-day-hanoi-watch-party-attendee) |
+| **Nguồn sự kiện** | [AWS Cloud and AI Day Hanoi](https://aws.amazon.com/vi/events/cloud-day-hanoi/), [Thông tin watch party](https://apj.awsevents.com/sites/aws-cloud-day-hanoi-watch-party-attendee) |
 
 Ngày 29/09/2026, tôi cùng các bạn thực tập sinh FCAJ tham gia buổi watch party AWS Cloud and AI Day Hanoi tại TP.HCM. Chúng tôi theo dõi keynote truyền trực tiếp từ Hà Nội, xoay quanh cách cloud và AI được ứng dụng tại Việt Nam, nền tảng kỹ thuật giúp dịch vụ cloud vận hành ổn định, và cách giữ chất lượng phần mềm khi AI giúp phát triển nhanh hơn.
 
@@ -58,7 +58,7 @@ Dr. Werner Vogels giải thích kiến trúc tốt bắt đầu từ yêu cầu 
 
 #### 5. Katalon: kiểm thử phải theo kịp
 
-Mai Lê mô tả khoảng cách xuất hiện khi code được tạo ra nhanh hơn tốc độ kiểm thử. Một AI agent cần ngữ cảnh từ yêu cầu, thay đổi code, test case và dữ liệu vận hành để quyết định cần test gì. Câu trả lời tự tin của AI không chứng minh phần mềm chạy đúng; nhóm vẫn cần kết quả test, log và ảnh chụp màn hình.
+Mai Lê mô tả khoảng cách xuất hiện khi code được tạo ra nhanh hơn tốc độ kiểm thử. Một AI agent cần ngữ cảnh từ yêu cầu, thay đổi code, test case và dữ liệu vận hành để quyết định cần test gì. Câu trả lời tự tin của AI không chứng minh phần mềm chạy đúng. Nhóm vẫn cần kết quả test, log và ảnh chụp màn hình.
 
 #### 6. Validation debt và trách nhiệm kỹ thuật
 
@@ -81,6 +81,10 @@ Trong FCAJ Hackathon System, một AI worker chấm điểm bài nộp ở chế
 Xem keynote cùng các bạn thực tập sinh FCAJ tại TP.HCM giúp tôi theo dõi một sự kiện lớn của AWS mà không cần ra Hà Nội. Các bài nói kết hợp góc nhìn kinh doanh và kỹ thuật, giúp tôi thấy những nền tảng cloud đã học ở các tuần đầu (mạng, compute, lưu trữ) hỗ trợ sản phẩm AI thực tế như thế nào.
 
 ### Hình ảnh tại watch party
+
+![Thẻ tham dự AWS Cloud and AI Day Hanoi của tôi, chụp cùng thẻ của hai bạn cùng nhóm Nguyễn Lê Hữu Khánh và Nguyễn Huỳnh Minh Nhật.](/images/4-EventParticipated/4.2-Event2/attendee-badges.jpg)
+
+*Thẻ tham dự của tôi (Nguyễn Huỳnh Khánh Trang, FPTU) cùng thẻ của hai bạn trong nhóm tại watch party.*
 
 ![Phòng watch party tại TP.HCM với các thực tập sinh FCAJ theo dõi keynote truyền trực tiếp từ Hà Nội.](/images/4-EventParticipated/4.2-Event2/cloud-ai-day-watch-party.jpg)
 

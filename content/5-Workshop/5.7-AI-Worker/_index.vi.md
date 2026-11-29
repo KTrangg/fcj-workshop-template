@@ -16,7 +16,7 @@ Message lỗi 5 lần sẽ chuyển sang **dead-letter queue**, nơi alarm Cloud
 
 #### Bước 1. Lưu DeepSeek key
 
-Vào **Systems Manager → Parameter Store → Create parameter**, tạo `/fcaj/v3/worker/deepseek-api-key`, loại **SecureString**, dán key vào. Không truyền key qua dòng lệnh vì nó sẽ nằm lại trong lịch sử shell.
+Vào **Systems Manager > Parameter Store > Create parameter**, tạo `/fcaj/v3/worker/deepseek-api-key`, loại **SecureString**, dán key vào. Không truyền key qua dòng lệnh vì nó sẽ nằm lại trong lịch sử shell.
 
 #### Bước 2. Đóng gói và triển khai worker
 
@@ -87,4 +87,4 @@ sudo bash ai-smoke.sh off
 
 ![Log stream CloudWatch của Lambda worker](/images/5-Workshop/5.7-AI-Worker/lambda-log.png)
 
-*Một log stream trong `/aws/lambda/fcaj-v3-ai-worker` có hai job. Mỗi job là một nhóm `START` / `END` / `REPORT`; dòng `REPORT` cho biết thời gian tính phí (ở đây khoảng 18–23 giây, phần lớn là chờ DeepSeek) và **Max Memory Used** khoảng 100 MB, thấp hơn nhiều so với 512 MB đã cấu hình. Log không in ra API key.*
+*Một log stream trong `/aws/lambda/fcaj-v3-ai-worker` có hai job. Mỗi job là một nhóm `START` / `END` / `REPORT`. Dòng `REPORT` cho biết thời gian tính phí (ở đây khoảng 18-23 giây, phần lớn là chờ DeepSeek) và **Max Memory Used** khoảng 100 MB, thấp hơn nhiều so với 512 MB đã cấu hình. Log không in ra API key.*

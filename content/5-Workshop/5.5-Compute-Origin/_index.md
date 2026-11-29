@@ -10,9 +10,9 @@ The `fcaj-v3-runtime` stack holds everything billed by the hour: the NAT gateway
 
 #### ECS direction following admin feedback {#ecs-direction}
 
-The current deployment uses **EC2 + ALB + Auto Scaling** with Docker and Spring Boot. The [runtime template](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/c0f469ac65067a20e9e0d8a76e5eaf65a2024ed4/infra/v3/runtime.yaml#L143-L221) installs Docker/nginx and configures the hosts; the [release script](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/c0f469ac65067a20e9e0d8a76e5eaf65a2024ed4/.github/scripts/release-v3-backend.sh) coordinates deployment through SSM. Templates and scripts automate these steps, but the team still maintains host bootstrap, configuration and deployment logic.
+The current deployment uses **EC2 + ALB + Auto Scaling** with Docker and Spring Boot. The [runtime template](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/c0f469ac65067a20e9e0d8a76e5eaf65a2024ed4/infra/v3/runtime.yaml#L143-L221) installs Docker/nginx and configures the hosts. The [release script](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/c0f469ac65067a20e9e0d8a76e5eaf65a2024ed4/.github/scripts/release-v3-backend.sh) coordinates deployment through SSM. Templates and scripts automate these steps, but the team still maintains host bootstrap, configuration and deployment logic.
 
-Following feedback from the admins, the team wants to move toward **Amazon ECS**, using task definitions and services to reduce custom container operations scripts. An [ECS service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html) maintains the desired task count and replaces stopped or failed tasks. With **Fargate**, AWS manages the infrastructure running the containers; with ECS on EC2, the team still manages its EC2 hosts. See the [ECS/Fargate responsibility model](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-shared-model.html).
+Following feedback from the admins, the team wants to move toward **Amazon ECS**, using task definitions and services to reduce custom container operations scripts. An [ECS service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html) maintains the desired task count and replaces stopped or failed tasks. With **Fargate**, AWS manages the infrastructure running the containers. With ECS on EC2, the team still manages its EC2 hosts. See the [ECS/Fargate responsibility model](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-shared-model.html).
 
 This is an **improvement direction after feedback**, not a completed migration. The team still needs to assess cost and configure tasks, IAM, networking, secrets, health checks, load balancing and the pipeline before replacing the current approach.
 
@@ -36,25 +36,25 @@ What the template creates:
 | ALB, HTTPS listener 443 | `ELBSecurityPolicy-TLS13-1-2-2021-06`, certificate for `origin.<DOMAIN>` | TLS from CloudFront to the origin |
 | Default action | Fixed response **403** | Anything without the secret header is refused |
 | Listener rule | Forward only when `X-Origin-Verify` equals the origin secret | Only CloudFront can reach the API |
-| Target group | HTTPS 8443, health check `/health/ready` every 15 s, stickiness 1 h | Health includes the database; OAuth state stays on one instance |
+| Target group | HTTPS 8443, health check `/health/ready` every 15 s, stickiness 1 h | Health includes the database. OAuth state stays on one instance |
 | Launch template | Ubuntu 24.04, `t3.small`, encrypted gp3, IMDSv2 required | No SSH key, access through Session Manager only |
 | Auto Scaling group | App subnets A and B, min = desired, max 2, ELB health checks, CPU 60 % target-tracking policy | Spread across two AZs, replaces failed instances |
-| Route 53 record | `origin.<DOMAIN>` → ALB | Origin name used by CloudFront |
+| Route 53 record | `origin.<DOMAIN>` to ALB | Origin name used by CloudFront |
 
 At boot, the user data installs Docker and nginx, writes a self-signed certificate for nginx on port 8443 and installs `/usr/local/bin/seal-release`. That one script is used for the first boot, for every scale-out and for every release. It:
 
-1. reads `runtime-env`, `migration-env` and `release` from Parameter Store;
-2. checks that the image is an ECR URI pinned by `sha256` digest and that the revision is a 40-character Git SHA;
+1. reads `runtime-env`, `migration-env` and `release` from Parameter Store,
+2. checks that the image is an ECR URI pinned by `sha256` digest and that the revision is a 40-character Git SHA,
 3. pulls the image, verifies the database schema, starts the container on `127.0.0.1:8080` only, and waits for `/health/ready`.
 
 Container logs go to the CloudWatch log group `/fcaj/poc/backend` through the Docker `awslogs` driver.
 
 ![Runtime ALB, Listeners and rules tab](/images/5-Workshop/5.5-Compute-Origin/alb-listener.png)
 
-*The `internet-facing` ALB is **Active** across the two public subnets in `ap-southeast-1a` and `1b`. It has a single **HTTPS:443** listener with the `ELBSecurityPolicy-TLS13-1-2-2021-06` policy and the domain's ACM certificate; there is no HTTP 80 listener. The **default action** returns `403 Forbidden`, so any request without CloudFront's secret header is refused. Valid requests follow the forward rule (the *Rules* column shows 2: the forward rule and the default). The ARN (which contains the account ID) is masked.*
+*The `internet-facing` ALB is **Active** across the two public subnets in `ap-southeast-1a` and `1b`. It has a single **HTTPS:443** listener with the `ELBSecurityPolicy-TLS13-1-2-2021-06` policy and the domain's ACM certificate. There is no HTTP 80 listener. The **default action** returns `403 Forbidden`, so any request without CloudFront's secret header is refused. Valid requests follow the forward rule (the *Rules* column shows 2: the forward rule and the default). The ARN (which contains the account ID) is masked.*
 ![Rules of the HTTPS:443 listener](/images/5-Workshop/5.5-Compute-Origin/alb-listener-rules.png)
 
-*The two rules of the HTTPS:443 listener. **Priority 1**: when the `X-Origin-Verify` header equals the secret value CloudFront adds to every request, forward to the API target group. **Last (default)**: every other request gets `403 Forbidden`. Together with the security group that only admits the CloudFront prefix list, nobody can call the origin directly. "Target group stickiness: Off" is the stickiness of the forward action (used when splitting across several target groups); SEAL's `lb_cookie` stickiness is set on the target group itself. The header value and the ARN are masked.*
+*The two rules of the HTTPS:443 listener. **Priority 1**: when the `X-Origin-Verify` header equals the secret value CloudFront adds to every request, forward to the API target group. **Last (default)**: every other request gets `403 Forbidden`. Together with the security group that only admits the CloudFront prefix list, nobody can call the origin directly. "Target group stickiness: Off" is the stickiness of the forward action (used when splitting across several target groups). SEAL's `lb_cookie` stickiness is set on the target group itself. The header value and the ARN are masked.*
 
 #### Step 2. Load the database
 
@@ -62,9 +62,9 @@ On the very first launch the release step fails because the database has no appl
 
 The team restored its existing database from a private dump (it contains real e-mail addresses and password hashes, so it is **not** in the repository). The script `infra/v3/restore-db.sh`, run once on an API instance through **Session Manager**:
 
-- checks the SHA-256 of the dump and refuses to run if the database is not empty;
-- asks for the RDS master password (from Secrets Manager, output `MasterSecretArn`);
-- loads the dump, creates the two application logins `fcaj_v3_runtime` and `fcaj_v3_migration` with only the privileges they need;
+- checks the SHA-256 of the dump and refuses to run if the database is not empty,
+- asks for the RDS master password (from Secrets Manager, output `MasterSecretArn`),
+- loads the dump, creates the two application logins `fcaj_v3_runtime` and `fcaj_v3_migration` with only the privileges they need,
 - marks schema V1 as the Flyway baseline, applies V2 (AI jobs) and V3, then starts the backend.
 
 ```bash
@@ -91,7 +91,7 @@ The "credentials are stored unencrypted" warning at the top refers to the ECR to
 
 #### Step 3. Check the targets and scale to two AZs
 
-**EC2 → Target groups → Targets** must show the instance as `healthy`. Then run two instances, one per AZ, with ELB health checks so the group replaces an instance whose application stops answering:
+**EC2 > Target groups > Targets** must show the instance as `healthy`. Then run two instances, one per AZ, with ELB health checks so the group replaces an instance whose application stops answering:
 
 ```powershell
 aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-runtime --template-file infra/v3/runtime.yaml --parameter-overrides DesiredCapacity=2 HealthCheckType=ELB

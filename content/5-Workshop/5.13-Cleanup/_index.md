@@ -38,7 +38,7 @@ Delete in the reverse order of creation, waiting for each stack to finish (`aws 
 | 5 | `fcaj-v3-edge` | **us-east-1** | CloudFront takes about 15 minutes to disable |
 | 6 | `fcaj-v3-runtime` | ap-southeast-1 | |
 | 7 | `fcaj-v3-audit` | ap-southeast-1 | Stops CloudTrail |
-| 8 | `fcaj-v3-base` | ap-southeast-1 | Turn off RDS deletion protection first; a final snapshot is kept |
+| 8 | `fcaj-v3-base` | ap-southeast-1 | Turn off RDS deletion protection first. A final snapshot is kept |
 | 9 | `fcaj-poc` | ap-southeast-1 | |
 
 ```powershell
@@ -52,16 +52,16 @@ Some resources have `DeletionPolicy: Retain` or `Snapshot` so that deleting a st
 
 | Resource | How to remove |
 |---|---|
-| Web bucket `fcaj-v3-web-…` and data bucket `fcaj-poc-data-…` (versioned) | S3 console → **Empty** (removes all versions) → **Delete** |
-| SQS queues `fcaj-poc-ai-*` (4 queues) | SQS console → Delete |
+| Web bucket `fcaj-v3-web-…` and data bucket `fcaj-poc-data-…` (versioned) | S3 console > **Empty** (removes all versions) > **Delete** |
+| SQS queues `fcaj-poc-ai-*` (4 queues) | SQS console > Delete |
 | ECR repository `fcaj-poc-backend` | `aws ecr delete-repository --repository-name fcaj-poc-backend --force` |
-| Log group `/fcaj/poc/backend` | CloudWatch → Log groups → Delete |
-| RDS final snapshot and manual snapshots | RDS → Snapshots → Delete (each one costs storage every month) |
+| Log group `/fcaj/poc/backend` | CloudWatch > Log groups > Delete |
+| RDS final snapshot and manual snapshots | RDS > Snapshots > Delete (each one costs storage every month) |
 | Parameters `/fcaj/v3/*` | `aws ssm delete-parameters --names …` |
 | Route 53 hosted zone | Delete the remaining records, then the zone (USD 0.50 per month while it exists). Point the domain back at the registrar's DNS if you keep using it. |
 
 #### Final check
 
-- **Billing → Bills**: no running charges for EC2, NAT gateway, ELB, RDS the next day.
+- **Billing > Bills**: no running charges for EC2, NAT gateway, ELB, RDS the next day.
 - **Resource Explorer** or **Tag Editor** search for `fcaj` in both regions returns nothing you did not mean to keep.
 - **Cost Explorer**, grouped by service, falls to near zero within 48 hours.

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.12. </b> "
 ---
 
-Week 12 (11/30/2026 to 12/04/2026) comes right after the project deadline on 11/29. This page lists the **planned** work and will be updated with real results at the end of the week.
+Week 12 (11/30/2026 to 12/04/2026) comes right after the project deadline on 11/29. This page lists the planned work and will be updated with real results at the end of the week.
 
 **Office location:** Bitexco Financial Tower, 2 Hai Trieu Street, Saigon Ward, Ho Chi Minh City.
 
@@ -30,5 +30,3 @@ Week 12 (11/30/2026 to 12/04/2026) comes right after the project deadline on 11/
 ### Results:
 
 To be updated at the end of the week.
-
-<!-- [TO UPDATE: fill in the completion dates, results and office days after the week ends, then remove this line.] -->

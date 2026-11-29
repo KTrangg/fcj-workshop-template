@@ -26,12 +26,12 @@ SEAL is a web platform for running a student hackathon end to end: team registra
 
 This workshop rebuilds the production deployment of SEAL on AWS, step by step, using the AWS CloudFormation templates the team wrote. At the end you will have:
 
-- a React frontend on Amazon S3 served through Amazon CloudFront, protected by AWS WAF and a custom domain in Amazon Route 53 with AWS Certificate Manager certificates;
-- a Spring Boot API on Amazon EC2 in an Auto Scaling group behind an Application Load Balancer, in private subnets of a dedicated Amazon VPC;
-- an Amazon RDS for MySQL database in isolated subnets;
-- an asynchronous AI pipeline: Amazon SQS queues with dead-letter queues and an AWS Lambda worker that calls the DeepSeek API;
-- transactional email through Amazon SES;
-- monitoring with Amazon CloudWatch alarms, Amazon SNS and AWS Budgets, auditing with AWS CloudTrail;
+- a React frontend on Amazon S3 served through Amazon CloudFront, protected by AWS WAF and a custom domain in Amazon Route 53 with AWS Certificate Manager certificates,
+- a Spring Boot API on Amazon EC2 in an Auto Scaling group behind an Application Load Balancer, in private subnets of a dedicated Amazon VPC,
+- an Amazon RDS for MySQL database in isolated subnets,
+- an asynchronous AI pipeline: Amazon SQS queues with dead-letter queues and an AWS Lambda worker that calls the DeepSeek API,
+- transactional email through Amazon SES,
+- monitoring with Amazon CloudWatch alarms, Amazon SNS and AWS Budgets, auditing with AWS CloudTrail,
 - a CI/CD pipeline in GitHub Actions that pushes images to Amazon ECR and rolls them out with AWS Systems Manager, signed in through OIDC without long-lived keys.
 
 #### Content

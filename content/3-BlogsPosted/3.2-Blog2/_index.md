@@ -8,7 +8,7 @@ pre: " <b> 3.2. </b> "
 
 ### Publication details
 
-- **Author:** Nguyen Huynh Khanh Trang
+- **Author:** Nguyen Huynh Khanh Trang (SE200942)
 - **Published:** 11/19/2026
 - **Group:** AWS Study Group VN
 - **Original post (Vietnamese):** [Read on Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2340611373370488)
@@ -57,5 +57,3 @@ Key point: a bucket that looks clean is not always a bucket that costs nothing. 
 
 - [Amazon S3 User Guide: Configuring a bucket lifecycle configuration to delete incomplete multipart uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html)
 - [AWS Cloud Financial Management Blog: Discovering and deleting incomplete multipart uploads to lower Amazon S3 costs](https://aws.amazon.com/blogs/aws-cost-management/discovering-and-deleting-incomplete-multipart-uploads-to-lower-amazon-s3-costs/)
-
-<!-- [TO CONFIRM: check the publication date, then remove this line.] -->

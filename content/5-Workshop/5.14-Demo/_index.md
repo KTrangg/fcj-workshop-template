@@ -10,7 +10,7 @@ pre: " <b> 5.14. </b> "
 
 **[https://sealaws.io.vn](https://sealaws.io.vn)**
 
-The environment runs only during the evaluation period to control cost ([5.13](../5.13-cleanup/)). If the API answers 502/504, the runtime stack is paused; the recorded video below shows the same flow.
+The environment runs only during the evaluation period to control cost ([5.13](../5.13-cleanup/)). If the API answers 502/504, the runtime stack is paused. The recorded video below shows the same flow.
 
 #### Demo video
 
@@ -27,6 +27,6 @@ The video walks through one hackathon from start to finish, from the point of vi
 | Judge | Opens assigned submissions, scores them with the rubric, uses AI Assist for a suggested review of the repository |
 | Coordinator | Collects the scores, publishes the results and the awards |
 
-The AWS infrastructure behind each step is covered in sections [5.3](../5.3-architecture/)–[5.10](../5.10-testing-validation/).
+The AWS infrastructure behind each step is covered in sections [5.3](../5.3-architecture/) to [5.10](../5.10-testing-validation/).
 
 **Notes:** Demo accounts use addresses under the reserved `.invalid` domain and have no password, so nobody can sign in with them and no e-mail reaches a real person. Real test credentials are never published on this page.

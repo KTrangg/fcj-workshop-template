@@ -36,8 +36,8 @@ nslookup -type=NS <DOMAIN> 8.8.8.8
 
 | Bản ghi | Loại | Tạo ở |
 |---|---|---|
-| Tên miền gốc → CloudFront | A, AAAA (alias) | [5.6](../5.6-edge-security/), stack edge |
-| `origin.` → ALB | A (alias) | [5.5](../5.5-compute-origin/), stack runtime |
+| Tên miền gốc đến CloudFront | A, AAAA (alias) | [5.6](../5.6-edge-security/), stack edge |
+| `origin.` đến ALB | A (alias) | [5.5](../5.5-compute-origin/), stack runtime |
 | `_…` xác thực chứng chỉ ACM (hai chứng chỉ: us-east-1 và ap-southeast-1) | CNAME | Bước 2 bên dưới và stack edge |
 | Ba bản ghi DKIM, `_dmarc`, `mail.` (MX và SPF cho MAIL FROM) | CNAME, TXT, MX | [5.8](../5.8-email-ses/), stack SES |
 
@@ -65,8 +65,8 @@ Stack tạo bucket ứng dụng `fcaj-poc-data-<ACCOUNT_ID>-ap-southeast-1`, hai
 *Prefix `poc/avatars/` sau khi người dùng đổi ảnh đại diện:*
 
 - *Mỗi avatar lưu dưới tên `<UUID ngẫu nhiên>.<đuôi>`. Backend nhận file từ 1 byte tới 5 MB và xác định loại ảnh (png, gif, webp hoặc jpg) theo nội dung file, không theo tên file.*
-- *Bucket vẫn private. Trình duyệt tải `https://<DOMAIN>/uploads/avatars/<tên>`; behavior `/uploads/*` chuyển request tới ALB, backend đọc object từ S3 rồi trả về. Response có `Cache-Control: no-cache`, nên đổi ảnh là thấy ngay.*
-- *Khi người dùng thay avatar, object cũ chỉ bị xóa sau khi thay đổi trong database commit thành công; nếu rollback thì ảnh vừa tải lên bị xóa.*
+- *Bucket vẫn private. Trình duyệt tải `https://<DOMAIN>/uploads/avatars/<tên>`. Behavior `/uploads/*` chuyển request tới ALB, backend đọc object từ S3 rồi trả về. Response có `Cache-Control: no-cache`, nên đổi ảnh là thấy ngay.*
+- *Khi người dùng thay avatar, object cũ chỉ bị xóa sau khi thay đổi trong database commit thành công. Nếu rollback thì ảnh vừa tải lên bị xóa.*
 - *Account ID trong tên bucket đã được che.*
 
 #### Bước 3. Triển khai stack base
@@ -81,11 +81,11 @@ aws ec2 describe-managed-prefix-lists --region ap-southeast-1 --filters Name=pre
 aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-base --template-file infra/v3/base.yaml --capabilities CAPABILITY_IAM --parameter-overrides DomainName=<DOMAIN> HostedZoneId=<ZONE_ID> CloudFrontPrefixListId=<PL_ID>
 ```
 
-Mất khoảng 10–20 phút. Template tạo:
+Mất khoảng 10-20 phút. Template tạo:
 
 - VPC `10.20.0.0/16` với sáu subnet ở hai AZ (public, app, DB) và ba route table. Route table của DB không có đường ra Internet.
 - **S3 Gateway Endpoint** gắn vào route table của app, để traffic S3 không tốn phí NAT.
-- Ba security group nối chuỗi: ALB ← prefix list CloudFront cổng 443, API ← ALB cổng 8443, DB ← API cổng 3306.
+- Ba security group nối chuỗi: ALB nhận cổng 443 từ prefix list CloudFront, API nhận cổng 8443 từ ALB, database nhận cổng 3306 từ API.
 - **RDS MySQL 8.4** `db.t4g.micro`, 20 GB gp3, mã hóa, không public, bật deletion protection, tự chụp snapshot khi xóa, mật khẩu master do AWS quản lý trong Secrets Manager. Parameter group đặt `lower_case_table_names=1` và `utf8mb4`, hai giá trị chỉ đặt được lúc tạo.
 - Bucket web private (versioning, mã hóa, Block Public Access) cho frontend.
 - IAM role và instance profile cho các máy API.
@@ -93,7 +93,7 @@ Mất khoảng 10–20 phút. Template tạo:
 
 **Lưu ý:** Nếu stack chờ lâu ở `RegionalCertificate`, nghĩa là name server ở nhà đăng ký chưa phải của Route 53. Sửa lại bước 1, chứng chỉ sẽ tự xác thực.
 
-Xem output; bạn sẽ cần `DatabaseAddress`, `WebBucketDomain` và `MasterSecretArn`:
+Xem output. Bạn sẽ cần `DatabaseAddress`, `WebBucketDomain` và `MasterSecretArn`:
 
 ```powershell
 aws cloudformation describe-stacks --region ap-southeast-1 --stack-name fcaj-v3-base --query "Stacks[0].Outputs[].[OutputKey,OutputValue]" --output table
@@ -110,7 +110,7 @@ aws cloudformation describe-stacks --region ap-southeast-1 --stack-name fcaj-v3-
 - Ở cấu hình ngày thường chỉ có một NAT gateway. Mùa thi bật thêm NAT gateway thứ hai cho AZ B ([5.11](../5.11-cost/)).
 ![RDS fcaj-v3-mysql, tab Connectivity & security](/images/5-Workshop/5.4-Network-Data/rds.png)
 
-*Database `fcaj-v3-mysql` ở trạng thái **Available**: MySQL Community, class `db.t4g.micro`, đặt ở `ap-southeast-1a` (ngày thường chạy Single-AZ). **Internet access gateway: Disabled** nghĩa là database không nhận kết nối từ Internet; chỉ máy API trong security group `sg-app` vào được cổng 3306. Endpoint và tên user quản trị đã được che.*
+*Database `fcaj-v3-mysql` ở trạng thái **Available**: MySQL Community, class `db.t4g.micro`, đặt ở `ap-southeast-1a` (ngày thường chạy Single-AZ). **Internet access gateway: Disabled** nghĩa là database không nhận kết nối từ Internet. Chỉ máy API trong security group `sg-app` vào được cổng 3306. Endpoint và tên user quản trị đã được che.*
 
 #### Bước 4. Lưu cấu hình vào Parameter Store
 

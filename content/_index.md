@@ -27,7 +27,7 @@ chapter: false
 
 &emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Internship Duration:** From 14/09/2026 to 18/12/2026
+&emsp; **Internship Duration:** From 14/09/2026 to 14/12/2026
 
 <p align="center">
   <img src="/images/avatar.jpg" alt="Profile photo of Nguyen Huynh Khanh Trang" width="220" style="border-radius: 8px;">

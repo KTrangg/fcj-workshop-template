@@ -44,3 +44,16 @@ During my internship, I attended the technology events below and learned more ab
 &emsp;**Role:** Attendee<br>
 
 &emsp;**Topics and value:** Six talks from FCAJ members, CloudThinker, STYL Solutions and NAB on learning AWS, AI agent workflows, serverless web apps and open source. A key takeaway was to keep each change small, which I want to apply to my own pull requests.
+
+---
+
+### [Event 4: Fireside Chat with Dr. Werner Vogels](4.4-Event4/)<br>
+&emsp;**Event Name:** Fireside Chat with Dr. Werner Vogels<br>
+
+&emsp;**Date & Time:** 08:30 a.m. to 12:00 p.m., October 2, 2026<br>
+
+&emsp;**Location:** Bitexco Financial Tower, 2 Hai Trieu Street, Saigon Ward, Ho Chi Minh City<br>
+
+&emsp;**Role:** Attendee<br>
+
+&emsp;**Topics and value:** A conversation with Amazon's CTO about cloud, AI and building systems at global scale, followed by Q&A. It made me look at the networking and compute labs as practice for thinking about what happens when part of a system fails.

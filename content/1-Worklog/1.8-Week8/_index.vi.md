@@ -38,5 +38,3 @@ Trong tuần 8 (02/11/2026 đến 06/11/2026), Backend 1 sửa lỗi phiên đă
 
 * `index.html` và các file asset có hash cần quy tắc cache khác nhau. Nếu `index.html` bị cache lâu, người dùng vẫn tải bản cũ dù đã có bản phát hành mới.
 * CI chạy xanh khi chỉ build frontend chưa có nghĩa bản mới đã lên. Upload và invalidate là hai bước riêng.
-
-<!-- [CẦN XÁC NHẬN: kiểm tra thứ 3, 5 và 6, rồi xóa dòng này.] -->

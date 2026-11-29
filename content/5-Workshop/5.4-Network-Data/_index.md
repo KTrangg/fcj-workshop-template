@@ -18,7 +18,7 @@ aws route53 create-hosted-zone --name <DOMAIN> --caller-reference seal-v3-1
 
 Note the `Id` (`<ZONE_ID>` is the `Z…` part after `/hostedzone/`) and the four `NameServers`.
 
-At your registrar (the team used iNET), open the domain, choose **change name servers** (not "add DNS record") and enter the four `ns-….awsdns-….` names. Wait until this command returns those four names; it takes from a few minutes to 24 hours:
+At your registrar (the team used iNET), open the domain, choose **change name servers** (not "add DNS record") and enter the four `ns-….awsdns-….` names. Wait until this command returns those four names. It takes from a few minutes to 24 hours:
 
 ```powershell
 nslookup -type=NS <DOMAIN> 8.8.8.8
@@ -36,8 +36,8 @@ nslookup -type=NS <DOMAIN> 8.8.8.8
 
 | Record | Type | Created in |
 |---|---|---|
-| Apex domain → CloudFront | A, AAAA (alias) | [5.6](../5.6-edge-security/), edge stack |
-| `origin.` → ALB | A (alias) | [5.5](../5.5-compute-origin/), runtime stack |
+| Apex domain to CloudFront | A, AAAA (alias) | [5.6](../5.6-edge-security/), edge stack |
+| `origin.` to ALB | A (alias) | [5.5](../5.5-compute-origin/), runtime stack |
 | `_…` ACM certificate validation (two certificates: us-east-1 and ap-southeast-1) | CNAME | Step 2 below and the edge stack |
 | Three DKIM records, `_dmarc`, `mail.` (MX and SPF for MAIL FROM) | CNAME, TXT, MX | [5.8](../5.8-email-ses/), SES stack |
 
@@ -65,8 +65,8 @@ The stack creates the application bucket `fcaj-poc-data-<ACCOUNT_ID>-ap-southeas
 *Prefix `poc/avatars/` after a user changes their profile picture:*
 
 - *Each avatar is stored as `<random UUID>.<ext>`. The backend accepts 1 byte to 5 MB and decides the type (png, gif, webp or jpg) from the file content, not from the file name.*
-- *The bucket stays private. The browser loads `https://<DOMAIN>/uploads/avatars/<name>`; the `/uploads/*` behavior sends it to the ALB and the backend reads the object from S3. Responses carry `Cache-Control: no-cache`, so a new picture shows at once.*
-- *When a user replaces an avatar, the old object is deleted only after the database change commits; if it rolls back, the new upload is deleted instead.*
+- *The bucket stays private. The browser loads `https://<DOMAIN>/uploads/avatars/<name>`. The `/uploads/*` behavior sends it to the ALB and the backend reads the object from S3. Responses carry `Cache-Control: no-cache`, so a new picture shows at once.*
+- *When a user replaces an avatar, the old object is deleted only after the database change commits. If it rolls back, the new upload is deleted instead.*
 - *The account ID in the bucket name is masked.*
 
 #### Step 3. Deploy the base stack
@@ -81,11 +81,11 @@ aws ec2 describe-managed-prefix-lists --region ap-southeast-1 --filters Name=pre
 aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-base --template-file infra/v3/base.yaml --capabilities CAPABILITY_IAM --parameter-overrides DomainName=<DOMAIN> HostedZoneId=<ZONE_ID> CloudFrontPrefixListId=<PL_ID>
 ```
 
-This takes 10–20 minutes. What the template creates:
+This takes 10-20 minutes. What the template creates:
 
 - VPC `10.20.0.0/16` with six subnets in two AZs (public, app, DB) and three route tables. The DB route table has no route to the Internet.
 - An **S3 Gateway Endpoint** on the app route table, so S3 traffic never pays for NAT.
-- Three chained security groups: ALB ← CloudFront prefix list on 443, API ← ALB on 8443, DB ← API on 3306.
+- Three chained security groups: the ALB accepts port 443 from the CloudFront prefix list, the API accepts port 8443 from the ALB, and the database accepts port 3306 from the API.
 - **RDS MySQL 8.4** `db.t4g.micro`, 20 GB gp3, encrypted, not public, deletion protection on, a snapshot on delete, master password managed by AWS in Secrets Manager. A parameter group sets `lower_case_table_names=1` and `utf8mb4`, which can only be set at creation.
 - The private web bucket (versioned, encrypted, Block Public Access) for the frontend.
 - The IAM role and instance profile of the API instances.
@@ -93,7 +93,7 @@ This takes 10–20 minutes. What the template creates:
 
 **Notes:** If the stack waits a long time on `RegionalCertificate`, the name servers at the registrar are not yet the Route 53 ones. Fix step 1 and the certificate validates by itself.
 
-Read the outputs; you will need `DatabaseAddress`, `WebBucketDomain` and `MasterSecretArn`:
+Read the outputs. You will need `DatabaseAddress`, `WebBucketDomain` and `MasterSecretArn`:
 
 ```powershell
 aws cloudformation describe-stacks --region ap-southeast-1 --stack-name fcaj-v3-base --query "Stacks[0].Outputs[].[OutputKey,OutputValue]" --output table
@@ -110,7 +110,7 @@ aws cloudformation describe-stacks --region ap-southeast-1 --stack-name fcaj-v3-
 - The everyday setup has a single NAT gateway. Contest season adds a second one for AZ B ([5.11](../5.11-cost/)).
 ![RDS fcaj-v3-mysql, Connectivity & security tab](/images/5-Workshop/5.4-Network-Data/rds.png)
 
-*The `fcaj-v3-mysql` database is **Available**: MySQL Community, class `db.t4g.micro`, placed in `ap-southeast-1a` (Single-AZ in the everyday setup). **Internet access gateway: Disabled** means the database accepts no connection from the Internet; only the API instances in the `sg-app` security group reach port 3306. The endpoint and the admin user name are masked.*
+*The `fcaj-v3-mysql` database is **Available**: MySQL Community, class `db.t4g.micro`, placed in `ap-southeast-1a` (Single-AZ in the everyday setup). **Internet access gateway: Disabled** means the database accepts no connection from the Internet. Only the API instances in the `sg-app` security group reach port 3306. The endpoint and the admin user name are masked.*
 
 #### Step 4. Store the configuration in Parameter Store
 

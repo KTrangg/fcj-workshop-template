@@ -6,7 +6,9 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Worklog này ghi lại 12 tuần thực tập của tôi trong chương trình **First Cloud AI Journey (FCAJ)** tại Amazon Web Services Việt Nam, từ **14/09/2026 đến 18/12/2026**. Mỗi trang tuần liệt kê công việc theo từng ngày, kết quả của ngày đó và nguồn tài liệu tôi đã học.
+**Sinh viên:** Nguyễn Huỳnh Khánh Trang (SE200942), Frontend Developer trong nhóm FCAJ Hackathon System.
+
+Worklog này ghi lại 12 tuần thực tập của tôi trong chương trình **First Cloud AI Journey (FCAJ)** tại Amazon Web Services Việt Nam, từ **14/09/2026 đến 14/12/2026**. Mỗi trang tuần liệt kê công việc theo từng ngày, kết quả của ngày đó và nguồn tài liệu tôi đã học.
 
 Kỳ thực tập gồm hai giai đoạn:
 
@@ -21,7 +23,7 @@ Kỳ thực tập gồm hai giai đoạn:
 | [Tuần 2](1.2-week2/) | 21/09/2026 đến 27/09/2026 | Mạng Amazon VPC và Hybrid DNS với Route 53 Resolver |
 | [Tuần 3](1.3-week3/) | 28/09/2026 đến 04/10/2026 | VPC Peering, Transit Gateway và Amazon EC2 |
 | [Tuần 4](1.4-week4/) | 05/10/2026 đến 11/10/2026 | Amazon S3, CloudFront, Storage Gateway và AWS Backup |
-| [Tuần 5](1.5-week5/) | 12/10/2026 đến 18/10/2026 | Khởi động dự án, tìm hiểu repository và đổi tên SEAL → FCAJ |
+| [Tuần 5](1.5-week5/) | 12/10/2026 đến 18/10/2026 | Khởi động dự án, tìm hiểu repository và đổi tên SEAL thành FCAJ |
 | [Tuần 6](1.6-week6/) | 19/10/2026 đến 25/10/2026 | Giai đoạn khảo sát và proposal: host frontend trên S3 + CloudFront |
 | [Tuần 7](1.7-week7/) | 26/10/2026 đến 01/11/2026 | Giai đoạn triển khai: trạng thái AI job, contract và việc frontend |
 | [Tuần 8](1.8-week8/) | 02/11/2026 đến 08/11/2026 | Sửa phiên đăng nhập, xem hosting CloudFront private và Blog 1 |

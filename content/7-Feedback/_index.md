@@ -39,6 +39,9 @@ The flexible schedule let me balance office days with my studies at university. 
 **What did you find most satisfying during your internship?**
 Seeing the PRs for the landing page and the dashboards merged in the same week the team architecture was approved. It was the first time my UI work became part of a system that runs on AWS, not only on my laptop.
 
+**How satisfied are you with the internship overall?**
+Satisfied. The labs, the events and the chance to put our own project on AWS were worth the time. I am not fully satisfied with my own pace in the middle of the project, but that is about me, not the program.
+
 **What should the program improve for future interns?**
 More guidance for roles that are not infrastructure. Most labs focus on networking and compute, which is important, but a frontend or AI member also needs to know how their part is deployed. A short lab that hosts a single page app on S3 + CloudFront with a CI pipeline would help these roles a lot.
 
@@ -50,5 +53,3 @@ Yes, to a friend who is comfortable learning on their own and asking questions. 
 * A short mid-program check-in for each team where an admin looks at the project board and asks each member what they have done and what is blocking them. This would have caught my own slow Weeks 7 and 8 earlier.
 * A shared list of common project patterns (SPA hosting, presigned uploads, async jobs with SQS) with links to the matching FCJ labs, so teams do not research the same thing separately.
 * I would like to keep learning on AWS after the program, and to come back to future FCAJ events as a participant.
-
-<!-- [TO CONFIRM: this page is a draft based on the project records. Rewrite any part that does not match your own experience, then remove this line.] -->

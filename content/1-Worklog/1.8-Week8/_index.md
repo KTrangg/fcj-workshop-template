@@ -38,5 +38,3 @@ In Week 8 (11/02/2026 to 11/06/2026), Backend 1 fixed the login session and Back
 
 * `index.html` and the hashed asset files need different cache rules. If `index.html` is cached for a long time, users keep loading an old version even after a new release.
 * A green CI run that only builds the frontend does not mean the new version is live. The upload and invalidation are separate steps.
-
-<!-- [TO CONFIRM: check days 3, 5 and 6, then remove this line.] -->

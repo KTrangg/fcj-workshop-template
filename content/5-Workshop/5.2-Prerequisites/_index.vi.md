@@ -10,8 +10,8 @@ pre: " <b> 5.2. </b> "
 
 1. Một tài khoản AWS của bạn. Nhóm dùng **một account riêng, trống**, chạy bằng credit, để workshop không đụng tới workload khác.
 2. Bật MFA cho root user, sau đó không dùng root nữa.
-3. **Billing → Budgets**: tạo cost budget, cảnh báo ở mức 25/50/75/90 %. Bỏ chọn **Credits** trong phần cài đặt chi phí, nếu không biểu đồ luôn bằng 0.
-4. **IAM → Users**: tạo user quản trị (ví dụ `seal-admin`) có quyền đăng nhập console, policy `AdministratorAccess` và MFA.
+3. **Billing > Budgets**: tạo cost budget, cảnh báo ở mức 25/50/75/90 %. Bỏ chọn **Credits** trong phần cài đặt chi phí, nếu không biểu đồ luôn bằng 0.
+4. **IAM > Users**: tạo user quản trị (ví dụ `seal-admin`) có quyền đăng nhập console, policy `AdministratorAccess` và MFA.
 
 **Lưu ý:** Account ở gói Free sẽ bị đóng khi hết credit hoặc sau 6 tháng, và bị giới hạn cấu hình (EC2 tối đa `t3.small`, RDS `db.t4g.micro` Single-AZ). Template mặc định theo các mức này. Nếu stack báo lỗi về gói, hãy bàn với nhóm trước khi nâng lên gói Paid.
 

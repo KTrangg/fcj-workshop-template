@@ -39,7 +39,7 @@ Hai link trên gồm hạ tầng AWS. SQS, Lambda, SES và SNS nằm trong free 
 | KMS | Key do AWS quản lý | 0,00 | 0,00 |
 | CloudWatch | Log, metric, alarm | 2,00 | 4,00 |
 | ECR | Khoảng 1 GB image | 0,10 | 0,10 |
-| DeepSeek API (bên ngoài) | Khoảng 0,014 USD mỗi job; 40 hoặc 600 job | 0,55 | 8,28 |
+| DeepSeek API (bên ngoài) | Khoảng 0,014 USD mỗi job, 40 hoặc 600 job | 0,55 | 8,28 |
 | **Tổng** | | **132,39** | **241,89** |
 
 - **Trong 12 tháng** (9 tháng giữa các mùa + 3 tháng thi): khoảng **1.917 USD**.
@@ -51,11 +51,11 @@ Hai link trên gồm hạ tầng AWS. SQS, Lambda, SES và SNS nằm trong free 
 
 | Tối ưu | Tác dụng |
 |---|---|
-| Stack runtime không chứa dữ liệu (NAT, ALB, EC2) **xóa được giữa các buổi**, dựng lại trong khoảng 10 phút | Khi học, 4 giờ × 20 ngày với 1 instance chỉ khoảng 41 USD/tháng thay vì 126 |
+| Stack runtime không chứa dữ liệu (NAT, ALB, EC2) **xóa được giữa các buổi**, dựng lại trong khoảng 10 phút | Khi học, 4 giờ x 20 ngày với 1 instance chỉ khoảng 41 USD/tháng thay vì 126 |
 | Công tắc theo mùa: `DesiredCapacity`, `MultiAZ`, NAT thứ hai | Chỉ trả tiền cho tính sẵn sàng cao trong mùa thi |
 | S3 Gateway Endpoint | Không mất phí dữ liệu NAT cho file upload và snapshot AI |
 | Lambda ngoài VPC, kích hoạt bởi SQS | Không tốn tiền khi rảnh, không có traffic NAT khi gọi model |
-| RDS Graviton `db.t4g.micro`, `t3.small` ở chế độ credit standard | Đúng kích thước với tải; không bị tính thêm CPU credit bất ngờ |
+| RDS Graviton `db.t4g.micro`, `t3.small` ở chế độ credit standard | Đúng kích thước với tải. Không bị tính thêm CPU credit bất ngờ |
 | Gói miễn phí vĩnh viễn của CloudFront, cache dài cho asset có hash | Gần như toàn bộ traffic tĩnh phục vụ miễn phí từ edge |
 | KMS key do AWS quản lý | Không mất 1 USD/tháng cho mỗi customer key |
 | Giới hạn thời gian giữ log (Lambda 14 ngày, CloudTrail 90 ngày) | Log không phình mãi |
@@ -64,6 +64,6 @@ Hai link trên gồm hạ tầng AWS. SQS, Lambda, SES và SNS nằm trong free 
 
 #### Hướng tối ưu thêm
 
-- **Compute Savings Plan hoặc Reserved Instance** cho database khi nền tảng chạy quanh năm (giảm khoảng 30–40 %).
+- **Compute Savings Plan hoặc Reserved Instance** cho database khi nền tảng chạy quanh năm (giảm khoảng 30-40 %).
 - **NAT instance** (`t4g.nano`) thay NAT gateway ngoài mùa thi, đổi lại phải tự quản lý.
-- **ECS Fargate** để bỏ việc quản lý hệ điều hành từng máy; chi phí tương đương ở quy mô này.
+- **ECS Fargate** để bỏ việc quản lý hệ điều hành từng máy. Chi phí tương đương ở quy mô này.

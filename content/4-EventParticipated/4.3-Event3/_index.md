@@ -56,8 +56,10 @@ Hung Tran from NAB shared his path as a Kubernetes engineer and his contribution
 
 ### Reflection
 
-The software factory talk was the most useful one for me. Our team also uses AI in the project, and his rule of keeping each change small is exactly what I did not do in Week 11, when my dashboard PR grew to dozens of files. The session about synchronous AI calls also helped me explain to myself why our AI flow goes through a queue.
+The software factory talk was the most useful one for me. Our project also has an AI part, and his rule of keeping each change small is exactly what I did not do in Week 11, when my dashboard PR grew to dozens of files. The session about synchronous AI calls also helped me explain to myself why our AI flow goes through a queue.
 
-![Our team at Community Day 2026.](/images/4-EventParticipated/4.3-Event3/group-check-in.jpg)
+![Check-in photo with my team at Community Day 2026, I am on the right.](/images/4-EventParticipated/4.3-Event3/group-check-in.jpg)
 
-<!-- [TO CONFIRM: check the speaker topics and your reflection, replace the group photo with your own if needed, then remove this line.] -->
+![My Luma registration for FCAJ Community Day, marked as attended.](/images/4-EventParticipated/4.3-Event3/luma-attended.jpg)
+
+*My registration on Luma for FCAJ Community Day, with the status "attended".*

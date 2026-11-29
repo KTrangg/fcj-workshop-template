@@ -8,7 +8,7 @@ pre: " <b> 3.2. </b> "
 
 ### Thông tin bài đăng
 
-- **Tác giả:** Nguyễn Huỳnh Khánh Trang
+- **Tác giả:** Nguyễn Huỳnh Khánh Trang (SE200942)
 - **Ngày đăng:** 19/11/2026
 - **Nhóm:** AWS Study Group VN
 - **Bài gốc:** [Xem trên Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2340611373370488)
@@ -55,5 +55,3 @@ Lưu ý thêm: khi upload vào S3 Glacier hoặc Glacier Deep Archive, các part
 
 - [Amazon S3 User Guide: Configuring a bucket lifecycle configuration to delete incomplete multipart uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html)
 - [AWS Cloud Financial Management Blog: Discovering and deleting incomplete multipart uploads to lower Amazon S3 costs](https://aws.amazon.com/blogs/aws-cost-management/discovering-and-deleting-incomplete-multipart-uploads-to-lower-amazon-s3-costs/)
-
-<!-- [CẦN XÁC NHẬN: kiểm tra ngày đăng, rồi xóa dòng này.] -->

@@ -10,8 +10,8 @@ pre: " <b> 5.2. </b> "
 
 1. An AWS account you own. The team used a **dedicated, empty account** funded by credits, so the workshop never touches other workloads.
 2. Turn on MFA for the root user, then stop using root.
-3. **Billing → Budgets**: create a cost budget with alerts at 25/50/75/90 %. Untick **Credits** in the cost settings, otherwise the chart always shows 0.
-4. **IAM → Users**: create an admin user (for example `seal-admin`) with console access, the `AdministratorAccess` policy and MFA.
+3. **Billing > Budgets**: create a cost budget with alerts at 25/50/75/90 %. Untick **Credits** in the cost settings, otherwise the chart always shows 0.
+4. **IAM > Users**: create an admin user (for example `seal-admin`) with console access, the `AdministratorAccess` policy and MFA.
 
 **Notes:** A Free-plan account closes when the credits run out or after 6 months, and limits instance sizes (EC2 up to `t3.small`, RDS `db.t4g.micro` Single-AZ). The templates default to those sizes. If a stack fails with a plan error, decide with your team before upgrading to a Paid plan.
 

@@ -8,7 +8,8 @@ pre: " <b> 3.3. </b> "
 
 ### Publication details
 
-- **Author:** Nguyen Huynh Minh Nhat, my teammate in the FCAJ Hackathon System project
+- **Author:** Nguyen Huynh Minh Nhat (SE200024), my teammate in the FCAJ Hackathon System project
+- **English version and personal note:** Nguyen Huynh Khanh Trang (SE200942)
 - **Published:** 11/19/2026
 - **Group:** AWS Study Group VN
 - **Recognition:** Included in this report as a group blog of our team

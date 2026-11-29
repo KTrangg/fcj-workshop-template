@@ -39,6 +39,9 @@ Lịch linh hoạt giúp tôi cân bằng giữa ngày lên văn phòng và vi�
 **Điều bạn hài lòng nhất trong thời gian thực tập?**
 Thấy PR landing page và dashboard được merge cùng tuần với lúc kiến trúc của nhóm được duyệt. Đó là lần đầu phần giao diện tôi làm trở thành một phần của hệ thống chạy trên AWS, không chỉ trên laptop của mình.
 
+**Mức độ hài lòng chung của bạn về kỳ thực tập?**
+Hài lòng. Các bài lab, các sự kiện và cơ hội đưa dự án của nhóm lên AWS đều xứng đáng với thời gian bỏ ra. Điều tôi chưa hài lòng là tốc độ làm việc của chính mình ở giữa dự án, nhưng đó là vấn đề của tôi chứ không phải của chương trình.
+
 **Chương trình nên cải thiện điều gì cho các bạn thực tập sau?**
 Thêm hướng dẫn cho các vai trò không phải hạ tầng. Phần lớn lab tập trung vào mạng và compute, điều đó quan trọng, nhưng thành viên frontend hay AI cũng cần biết phần của mình được triển khai ra sao. Một lab ngắn host single page app trên S3 + CloudFront kèm pipeline CI sẽ giúp các vai trò này rất nhiều.
 
@@ -50,5 +53,3 @@ Có, với những bạn quen tự học và dám hỏi. Chương trình cho tà
 * Một buổi kiểm tra giữa kỳ ngắn cho mỗi nhóm, admin xem bảng công việc và hỏi từng thành viên đã làm gì, đang vướng gì. Việc này có thể phát hiện sớm hai tuần 7 và 8 chậm của chính tôi.
 * Một danh sách các mẫu thường gặp trong dự án (host SPA, upload bằng presigned URL, job bất đồng bộ với SQS) kèm link tới lab FCJ tương ứng, để các nhóm không phải tự tìm hiểu lại cùng một vấn đề.
 * Tôi muốn tiếp tục học AWS sau chương trình và quay lại các sự kiện FCAJ sau này với tư cách người tham dự.
-
-<!-- [CẦN XÁC NHẬN: trang này là bản nháp dựa trên dữ liệu dự án. Hãy viết lại bất kỳ phần nào không đúng với trải nghiệm của bạn, rồi xóa dòng này.] -->

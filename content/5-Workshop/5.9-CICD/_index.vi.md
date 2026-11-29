@@ -18,16 +18,16 @@ aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-cicd --te
 
 Stack tạo:
 
-- **OIDC identity provider** của GitHub;
-- role `fcaj-v3-github-release`, chỉ workflow chạy trong **environment `aws-v3`** của repository đó mới assume được;
+- **OIDC identity provider** của GitHub,
+- role `fcaj-v3-github-release`, chỉ workflow chạy trong **environment `aws-v3`** của repository đó mới assume được,
 - SSM document **`fcaj-v3-release`**, một lệnh cố định chạy `/usr/local/bin/seal-release`. GitHub chỉ kích hoạt được việc phát hành, không chạy được lệnh nào khác trên máy.
 
 Role chỉ được đẩy image vào đúng một ECR repository, cập nhật tham số `release`, sync bucket web, invalidate distribution và gửi đúng document đó tới các máy có tag `SealRole=api`.
 
 #### Bước 2. Cấu hình GitHub
 
-1. **Settings → Environments → New environment** `aws-v3`. Ở **Deployment branches**, chỉ cho phép `main`.
-2. **Settings → Secrets and variables → Actions → Variables**: thêm `AWS_V3_ROLE_ARN` (output của stack) và `AWS_V3_DISTRIBUTION_ID`. Cả hai đều không phải secret.
+1. **Settings > Environments > New environment** `aws-v3`. Ở **Deployment branches**, chỉ cho phép `main`.
+2. **Settings > Secrets and variables > Actions > Variables**: thêm `AWS_V3_ROLE_ARN` (output của stack) và `AWS_V3_DISTRIBUTION_ID`. Cả hai đều không phải secret.
 
 ![Environment aws-v3 trên GitHub](/images/5-Workshop/5.9-CICD/github-environment.png)
 
@@ -62,7 +62,7 @@ graph LR
 
 ![Một lần chạy Release AWS v3 thành công](/images/5-Workshop/5.9-CICD/actions-run.png)
 
-*Lần chạy #9 của **Release AWS v3**, kích hoạt bởi push vào `main` (commit `c0f469a`, cùng SHA với image `v3-` mới nhất trong ECR bên dưới). `backend` (test và build image, 1 phút 58 giây) và `frontend` (29 giây) chạy song song; `release` chỉ bắt đầu khi cả hai đều qua. Tổng 4 phút 26 giây, trạng thái **Success**.*
+*Lần chạy #9 của **Release AWS v3**, kích hoạt bởi push vào `main` (commit `c0f469a`, cùng SHA với image `v3-` mới nhất trong ECR bên dưới). `backend` (test và build image, 1 phút 58 giây) và `frontend` (29 giây) chạy song song. `release` chỉ bắt đầu khi cả hai đều qua. Tổng 4 phút 26 giây, trạng thái **Success**.*
 
 ![Các bước của job release](/images/5-Workshop/5.9-CICD/actions-release-steps.png)
 
@@ -72,7 +72,7 @@ graph LR
 
 *Repository `fcaj-poc-backend`:*
 
-- *Phần trên: **Tag mutability: Immutable**, nên một tag `v3-…` không thể bị push lại để trỏ sang image khác; mã hóa AES-256.*
+- *Phần trên: **Tag mutability: Immutable**, nên một tag `v3-…` không thể bị push lại để trỏ sang image khác. Mã hóa AES-256.*
 - *Phần dưới: các image lọc theo `v3-`. Mỗi tag có dạng `v3-<commit sha>-<run id>-<attempt>`, mỗi lần chạy pipeline một tag, và image mới nhất là image các máy vừa kéo về.*
 - *Chưa có lifecycle policy, nên image cũ vẫn còn (31 image trong repository). Thêm một policy giữ lại vài image `v3-` gần nhất là cải tiến rẻ.*
 - *URI và ARN của repository (có account ID) đã được che.*

@@ -10,7 +10,7 @@ pre: " <b> 5.14. </b> "
 
 **[https://sealaws.io.vn](https://sealaws.io.vn)**
 
-Môi trường chỉ chạy trong thời gian đánh giá để kiểm soát chi phí ([5.13](../5.13-cleanup/)). Nếu API trả 502/504, nghĩa là stack runtime đang tạm dừng; video bên dưới ghi lại cùng luồng demo.
+Môi trường chỉ chạy trong thời gian đánh giá để kiểm soát chi phí ([5.13](../5.13-cleanup/)). Nếu API trả 502/504, nghĩa là stack runtime đang tạm dừng. Video bên dưới ghi lại cùng luồng demo.
 
 #### Video demo
 
@@ -27,6 +27,6 @@ Video đi qua một cuộc thi hackathon từ đầu đến cuối, theo góc nh
 | Giám khảo | Xem bài được phân công, chấm theo rubric, dùng AI Assist để có gợi ý đánh giá repository |
 | Điều phối viên | Tổng hợp điểm, công bố kết quả và trao giải |
 
-Phần hạ tầng AWS phía sau từng thao tác được trình bày ở các mục [5.3](../5.3-architecture/)–[5.10](../5.10-testing-validation/).
+Phần hạ tầng AWS phía sau từng thao tác được trình bày ở các mục [5.3](../5.3-architecture/) to [5.10](../5.10-testing-validation/).
 
 **Lưu ý:** Tài khoản demo dùng địa chỉ thuộc tên miền dành riêng `.invalid` và không có mật khẩu, nên không ai đăng nhập được và không email nào tới người thật. Thông tin đăng nhập thử nghiệm thật không bao giờ được đăng trên trang này.

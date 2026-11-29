@@ -10,9 +10,9 @@ Stack `fcaj-v3-runtime` chứa mọi thứ tính tiền theo giờ: NAT gateway,
 
 #### Định hướng ECS theo feedback của admin {#ecs-direction}
 
-Bản triển khai hiện tại dùng **EC2 + ALB + Auto Scaling**, với Docker và Spring Boot. [Template runtime](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/c0f469ac65067a20e9e0d8a76e5eaf65a2024ed4/infra/v3/runtime.yaml#L143-L221) cài Docker/nginx và cấu hình máy; [script release](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/c0f469ac65067a20e9e0d8a76e5eaf65a2024ed4/.github/scripts/release-v3-backend.sh) điều phối triển khai qua SSM. Những bước này đã được tự động hóa bằng template/script, nhưng nhóm vẫn phải tự duy trì bootstrap, cấu hình host và logic triển khai.
+Bản triển khai hiện tại dùng **EC2 + ALB + Auto Scaling**, với Docker và Spring Boot. [Template runtime](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/c0f469ac65067a20e9e0d8a76e5eaf65a2024ed4/infra/v3/runtime.yaml#L143-L221) cài Docker/nginx và cấu hình máy, [script release](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/c0f469ac65067a20e9e0d8a76e5eaf65a2024ed4/.github/scripts/release-v3-backend.sh) điều phối triển khai qua SSM. Những bước này đã được tự động hóa bằng template/script, nhưng nhóm vẫn phải tự duy trì bootstrap, cấu hình host và logic triển khai.
 
-Theo feedback từ các anh chị admin, nhóm muốn phát triển sang **Amazon ECS** để quản lý ứng dụng theo task definition và service, giảm phần script vận hành container tự viết. [ECS service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html) duy trì số task mong muốn và thay task bị dừng hoặc lỗi. Nếu chọn **Fargate**, AWS quản lý hạ tầng chạy container; nếu chạy ECS trên EC2, nhóm vẫn quản trị các máy EC2. Xem [phân chia trách nhiệm ECS/Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-shared-model.html).
+Theo feedback từ các anh chị admin, nhóm muốn phát triển sang **Amazon ECS** để quản lý ứng dụng theo task definition và service, giảm phần script vận hành container tự viết. [ECS service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html) duy trì số task mong muốn và thay task bị dừng hoặc lỗi. Nếu chọn **Fargate**, AWS quản lý hạ tầng chạy container. Nếu chạy ECS trên EC2, nhóm vẫn quản trị các máy EC2. Xem [phân chia trách nhiệm ECS/Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-shared-model.html).
 
 Đây là **hướng cải tiến sau feedback**, chưa phải kết quả chuyển đổi đã hoàn thành. Nhóm còn cần đánh giá chi phí và cấu hình task, IAM, mạng, secret, health check, cân bằng tải và pipeline trước khi thay phương án hiện tại.
 
@@ -36,25 +36,25 @@ Template tạo:
 | ALB, listener HTTPS 443 | `ELBSecurityPolicy-TLS13-1-2-2021-06`, chứng chỉ cho `origin.<DOMAIN>` | TLS từ CloudFront tới origin |
 | Default action | Trả cố định **403** | Request không có header bí mật bị từ chối |
 | Listener rule | Chỉ forward khi `X-Origin-Verify` đúng origin secret | Chỉ CloudFront tới được API |
-| Target group | HTTPS 8443, health check `/health/ready` mỗi 15 giây, stickiness 1 giờ | Health có kiểm tra database; state OAuth nằm trên một máy |
+| Target group | HTTPS 8443, health check `/health/ready` mỗi 15 giây, stickiness 1 giờ | Health có kiểm tra database. State OAuth nằm trên một máy |
 | Launch template | Ubuntu 24.04, `t3.small`, gp3 mã hóa, bắt buộc IMDSv2 | Không có SSH key, chỉ vào qua Session Manager |
 | Auto Scaling group | Subnet app A và B, min = desired, tối đa 2, ELB health check, policy target tracking CPU 60 % | Trải đều hai AZ, tự thay máy hỏng |
-| Bản ghi Route 53 | `origin.<DOMAIN>` → ALB | Tên origin mà CloudFront dùng |
+| Bản ghi Route 53 | `origin.<DOMAIN>` đến ALB | Tên origin mà CloudFront dùng |
 
 Khi khởi động, user data cài Docker và nginx, tạo chứng chỉ tự ký cho nginx cổng 8443 và cài `/usr/local/bin/seal-release`. Script này dùng chung cho lần khởi động đầu, mỗi lần scale-out và mỗi lần phát hành. Nó:
 
-1. đọc `runtime-env`, `migration-env` và `release` từ Parameter Store;
-2. kiểm tra image là URI ECR ghim theo digest `sha256` và revision là Git SHA 40 ký tự;
+1. đọc `runtime-env`, `migration-env` và `release` từ Parameter Store,
+2. kiểm tra image là URI ECR ghim theo digest `sha256` và revision là Git SHA 40 ký tự,
 3. kéo image, kiểm tra schema database, chạy container chỉ trên `127.0.0.1:8080`, rồi chờ `/health/ready`.
 
 Log container đi vào log group CloudWatch `/fcaj/poc/backend` qua driver `awslogs` của Docker.
 
 ![ALB của stack runtime, tab Listeners and rules](/images/5-Workshop/5.5-Compute-Origin/alb-listener.png)
 
-*ALB `internet-facing` ở trạng thái **Active**, trải trên hai subnet public ở `ap-southeast-1a` và `1b`. Chỉ có một listener **HTTPS:443** dùng policy `ELBSecurityPolicy-TLS13-1-2-2021-06` và chứng chỉ ACM của tên miền; không có listener HTTP 80. **Default action** trả `403 Forbidden`, nên request nào không mang header bí mật của CloudFront đều bị từ chối. Request hợp lệ đi theo rule forward (cột *Rules*: 2 rule, gồm rule forward và rule mặc định). ARN (có account ID) đã được che.*
+*ALB `internet-facing` ở trạng thái **Active**, trải trên hai subnet public ở `ap-southeast-1a` và `1b`. Chỉ có một listener **HTTPS:443** dùng policy `ELBSecurityPolicy-TLS13-1-2-2021-06` và chứng chỉ ACM của tên miền. Không có listener HTTP 80. **Default action** trả `403 Forbidden`, nên request nào không mang header bí mật của CloudFront đều bị từ chối. Request hợp lệ đi theo rule forward (cột *Rules*: 2 rule, gồm rule forward và rule mặc định). ARN (có account ID) đã được che.*
 ![Rule của listener HTTPS:443](/images/5-Workshop/5.5-Compute-Origin/alb-listener-rules.png)
 
-*Hai rule của listener HTTPS:443. **Priority 1**: nếu header `X-Origin-Verify` bằng giá trị bí mật mà CloudFront gắn vào mỗi request, chuyển tiếp tới target group của API. **Last (default)**: mọi request còn lại nhận `403 Forbidden`. Kết hợp với security group chỉ mở cho prefix list của CloudFront, origin không thể bị gọi trực tiếp. Dòng "Target group stickiness: Off" là stickiness ở cấp action forward (dùng khi chia cho nhiều target group); stickiness `lb_cookie` của SEAL được bật trên chính target group. Giá trị header và ARN đã được che.*
+*Hai rule của listener HTTPS:443. **Priority 1**: nếu header `X-Origin-Verify` bằng giá trị bí mật mà CloudFront gắn vào mỗi request, chuyển tiếp tới target group của API. **Last (default)**: mọi request còn lại nhận `403 Forbidden`. Kết hợp với security group chỉ mở cho prefix list của CloudFront, origin không thể bị gọi trực tiếp. Dòng "Target group stickiness: Off" là stickiness ở cấp action forward (dùng khi chia cho nhiều target group). Stickiness `lb_cookie` của SEAL được bật trên chính target group. Giá trị header và ARN đã được che.*
 
 #### Bước 2. Nạp database
 
@@ -62,9 +62,9 @@ Lần khởi động đầu tiên, bước release sẽ lỗi vì database chưa
 
 Nhóm khôi phục database có sẵn từ một bản dump riêng (chứa email thật và hash mật khẩu, nên **không** có trong repository). Script `infra/v3/restore-db.sh`, chạy một lần trên máy API qua **Session Manager**:
 
-- kiểm tra SHA-256 của dump và từ chối chạy nếu database không trống;
-- hỏi mật khẩu master của RDS (trong Secrets Manager, output `MasterSecretArn`);
-- nạp dump, tạo hai login `fcaj_v3_runtime` và `fcaj_v3_migration` chỉ với quyền cần thiết;
+- kiểm tra SHA-256 của dump và từ chối chạy nếu database không trống,
+- hỏi mật khẩu master của RDS (trong Secrets Manager, output `MasterSecretArn`),
+- nạp dump, tạo hai login `fcaj_v3_runtime` và `fcaj_v3_migration` chỉ với quyền cần thiết,
 - đánh dấu schema V1 làm baseline Flyway, chạy V2 (AI job) và V3, rồi khởi động backend.
 
 ```bash
@@ -91,7 +91,7 @@ Cảnh báo "credentials are stored unencrypted" ở đầu là token ECR mà `d
 
 #### Bước 3. Kiểm tra target và mở rộng sang hai AZ
 
-**EC2 → Target groups → Targets** phải hiện máy ở trạng thái `healthy`. Sau đó chạy hai máy, mỗi AZ một máy, dùng ELB health check để group tự thay máy khi ứng dụng không còn trả lời:
+**EC2 > Target groups > Targets** phải hiện máy ở trạng thái `healthy`. Sau đó chạy hai máy, mỗi AZ một máy, dùng ELB health check để group tự thay máy khi ứng dụng không còn trả lời:
 
 ```powershell
 aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-runtime --template-file infra/v3/runtime.yaml --parameter-overrides DesiredCapacity=2 HealthCheckType=ELB

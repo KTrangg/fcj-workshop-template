@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.12. </b> "
 ---
 
-Tuần 12 (30/11/2026 đến 04/12/2026) diễn ra ngay sau hạn chót dự án ngày 29/11. Trang này ghi các việc **dự kiến** và sẽ được cập nhật kết quả thật vào cuối tuần.
+Tuần 12 (30/11/2026 đến 04/12/2026) diễn ra ngay sau hạn chót dự án ngày 29/11. Trang này ghi các việc dự kiến và sẽ được cập nhật kết quả thật vào cuối tuần.
 
 **Địa điểm văn phòng:** Bitexco Financial Tower, 2 Hải Triều, phường Sài Gòn, TP. Hồ Chí Minh.
 
@@ -30,5 +30,3 @@ Tuần 12 (30/11/2026 đến 04/12/2026) diễn ra ngay sau hạn chót dự án
 ### Kết quả:
 
 Sẽ cập nhật vào cuối tuần.
-
-<!-- [CẦN CẬP NHẬT: điền ngày hoàn thành, kết quả và ngày lên văn phòng sau khi tuần kết thúc, rồi xóa dòng này.] -->

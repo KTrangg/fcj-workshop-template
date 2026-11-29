@@ -18,16 +18,16 @@ aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-cicd --te
 
 The stack creates:
 
-- the GitHub **OIDC identity provider**;
-- the role `fcaj-v3-github-release`, which can only be assumed by a workflow running in the GitHub **environment `aws-v3`** of that repository;
+- the GitHub **OIDC identity provider**,
+- the role `fcaj-v3-github-release`, which can only be assumed by a workflow running in the GitHub **environment `aws-v3`** of that repository,
 - the SSM document **`fcaj-v3-release`**, a fixed command that runs `/usr/local/bin/seal-release`. GitHub can start a release, but cannot run any other command on the instances.
 
 The role may push to the one ECR repository, update the `release` parameter, sync the web bucket, invalidate the distribution and send that one document to instances tagged `SealRole=api`.
 
 #### Step 2. Configure GitHub
 
-1. **Settings → Environments → New environment** `aws-v3`. Under **Deployment branches**, allow only `main`.
-2. **Settings → Secrets and variables → Actions → Variables**: add `AWS_V3_ROLE_ARN` (stack output) and `AWS_V3_DISTRIBUTION_ID`. Neither is a secret.
+1. **Settings > Environments > New environment** `aws-v3`. Under **Deployment branches**, allow only `main`.
+2. **Settings > Secrets and variables > Actions > Variables**: add `AWS_V3_ROLE_ARN` (stack output) and `AWS_V3_DISTRIBUTION_ID`. Neither is a secret.
 
 ![GitHub environment aws-v3](/images/5-Workshop/5.9-CICD/github-environment.png)
 
@@ -62,7 +62,7 @@ graph LR
 
 ![Successful run of Release AWS v3](/images/5-Workshop/5.9-CICD/actions-run.png)
 
-*Run #9 of **Release AWS v3**, triggered by a push to `main` (commit `c0f469a`, the same SHA as the newest `v3-` image in ECR below). `backend` (tests and image build, 1 m 58 s) and `frontend` (29 s) run in parallel; `release` starts only after both pass. Total 4 m 26 s, status **Success**.*
+*Run #9 of **Release AWS v3**, triggered by a push to `main` (commit `c0f469a`, the same SHA as the newest `v3-` image in ECR below). `backend` (tests and image build, 1 m 58 s) and `frontend` (29 s) run in parallel. `release` starts only after both pass. Total 4 m 26 s, status **Success**.*
 
 ![Steps of the release job](/images/5-Workshop/5.9-CICD/actions-release-steps.png)
 
@@ -72,7 +72,7 @@ graph LR
 
 *Repository `fcaj-poc-backend`:*
 
-- *Top: **Tag mutability: Immutable**, so a `v3-…` tag can never be pushed twice to point at a different image; encryption AES-256.*
+- *Top: **Tag mutability: Immutable**, so a `v3-…` tag can never be pushed twice to point at a different image. Encryption AES-256.*
 - *Bottom: the images filtered on `v3-`. Each tag is `v3-<commit sha>-<run id>-<attempt>`, one per pipeline run, and the newest one is the image the instances last pulled.*
 - *There is no lifecycle policy yet, so old images stay (31 in the repository). Adding one that keeps the last few `v3-` images is a cheap improvement.*
 - *The repository URI and ARN (which contain the account ID) are masked.*

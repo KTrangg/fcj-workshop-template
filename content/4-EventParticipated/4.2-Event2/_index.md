@@ -16,7 +16,7 @@ pre: " <b> 4.2. </b> "
 | **Format** | Watch party in Ho Chi Minh City, following the program streamed live from Hanoi |
 | **Watch party venue** | 26th floor, Bitexco Financial Tower, 2 Hai Trieu Street, Saigon Ward, Ho Chi Minh City |
 | **My role** | Attendee |
-| **Event links** | [AWS Cloud and AI Day Hanoi](https://aws.amazon.com/events/cloud-day-hanoi/) · [Watch party information](https://apj.awsevents.com/sites/aws-cloud-day-hanoi-watch-party-attendee) |
+| **Event links** | [AWS Cloud and AI Day Hanoi](https://aws.amazon.com/events/cloud-day-hanoi/), [Watch party information](https://apj.awsevents.com/sites/aws-cloud-day-hanoi-watch-party-attendee) |
 
 On September 29, 2026, I joined the Ho Chi Minh City watch party of AWS Cloud and AI Day Hanoi together with other FCAJ interns. We followed the keynote streamed from Hanoi, which covered how cloud and AI are used in Vietnam, the engineering behind reliable cloud services, and how to keep software quality when AI speeds up development.
 
@@ -58,7 +58,7 @@ Dr. Werner Vogels explained that good architecture starts from real requirements
 
 #### 5. Katalon: testing has to keep up
 
-Mai Le described the gap that appears when code is produced faster than it can be tested. An AI agent needs context from requirements, code changes, test cases and production data to decide what to test. A confident answer from AI is not proof that the software works; teams still need test results, logs and screenshots.
+Mai Le described the gap that appears when code is produced faster than it can be tested. An AI agent needs context from requirements, code changes, test cases and production data to decide what to test. A confident answer from AI is not proof that the software works. Teams still need test results, logs and screenshots.
 
 #### 6. Validation debt and accountability
 
@@ -81,6 +81,10 @@ In the FCAJ Hackathon System, an AI worker scores submissions in the background.
 Watching the keynote with other FCAJ interns in Ho Chi Minh City let me follow a large AWS event without going to Hanoi. The talks mixed business and engineering views, which helped me see how the cloud foundations I studied in the first weeks (networking, compute, storage) support real AI products.
 
 ### Watch party photos
+
+![My attendee badge for AWS Cloud and AI Day Hanoi, held together with the badges of my teammates Nguyen Le Huu Khanh and Nguyen Huynh Minh Nhat.](/images/4-EventParticipated/4.2-Event2/attendee-badges.jpg)
+
+*My attendee badge (Nguyen Huynh Khanh Trang, FPTU) next to the badges of two teammates at the watch party.*
 
 ![The Ho Chi Minh City watch party room with FCAJ interns following the keynote streamed from Hanoi.](/images/4-EventParticipated/4.2-Event2/cloud-ai-day-watch-party.jpg)
 

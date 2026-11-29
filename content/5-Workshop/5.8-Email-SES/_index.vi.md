@@ -10,7 +10,7 @@ SEAL gửi mã đặt lại mật khẩu và thông báo cuộc thi. Amazon SES 
 
 #### Bước 1. Triển khai stack SES
 
-`TestRecipient` là một địa chỉ email của bạn; SES sẽ gửi link xác minh tới đó.
+`TestRecipient` là một địa chỉ email của bạn. SES sẽ gửi link xác minh tới đó.
 
 ```powershell
 aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-ses --template-file infra/v3/ses.yaml --parameter-overrides DomainName=<DOMAIN> HostedZoneId=<ZONE_ID> TestRecipient=<YOUR_EMAIL>
@@ -24,7 +24,7 @@ Template tạo các bản ghi sau trong hosted zone Route 53:
 | Custom MAIL FROM `mail.<DOMAIN>` (MX + SPF) | Căn chỉnh SPF cho thư trả về |
 | DMARC `p=none` | Bên nhận báo cáo kết quả, chưa từ chối thư |
 
-Bấm link SES gửi tới `TestRecipient`. Trong **SES → Identities**, tên miền phải hiện **Verified** và DKIM **Successful**.
+Bấm link SES gửi tới `TestRecipient`. Trong **SES > Identities**, tên miền phải hiện **Verified** và DKIM **Successful**.
 
 ![Domain identity SES, DKIM và MAIL FROM](/images/5-Workshop/5.8-Email-SES/ses-identity.png)
 

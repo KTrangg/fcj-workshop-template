@@ -36,5 +36,3 @@ In Week 9 (11/09/2026 to 11/13/2026), the release pipeline from Issue #14 was me
 
 * Because CI now runs the frontend tests for the whole team, I should run `npm test` before pushing, not after.
 * A playful element like the mascot still needs a test and should not block the main content of the page.
-
-<!-- [TO CONFIRM: the landing page work was committed on 11/24, so check the days you actually worked on it this week, then remove this line.] -->

@@ -16,7 +16,7 @@ This lab sets up alarms and audit logging, then proves that the system works, an
 aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-monitoring --template-file infra/v3/monitoring.yaml --parameter-overrides AlertEmail=<OPS_EMAIL> LoadBalancerName=<app/...> TargetGroupName=<targetgroup/...> MonthlyBudgetUsd=50
 ```
 
-Confirm the SNS subscription e-mail; no alert arrives before that.
+Confirm the SNS subscription e-mail. No alert arrives before that.
 
 | Alarm | Metric | Fires when |
 |---|---|---|
@@ -37,7 +37,7 @@ CloudTrail records every API call in every region to the application bucket unde
 aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-audit --template-file infra/v3/audit.yaml
 ```
 
-**Notes:** The **Alarms** page also lists two `TargetTracking-fcaj-v3-runtime-AutoScalingGroup-…` alarms that AWS creates when the CPU 60 % target-tracking policy is attached to the Auto Scaling group: **AlarmHigh** (CPU high, add an instance) and **AlarmLow** (CPU below 42 %, remove an instance). Under light load **AlarmLow stays in ALARM almost all day; this is normal**, not an incident, and it cannot remove an instance because `MinSize` is 2 ([5.5](../5.5-compute-origin/)). Their action is the `ScaleOnCpu` scaling policy, so they send no SNS e-mail. Do not delete or edit them by hand, because Auto Scaling manages them. Typing `fcaj-v3` in the filter box does not hide them, because their names contain that text too, so the list shows 9 alarms: the seven above plus these two.
+**Notes:** The **Alarms** page also lists two `TargetTracking-fcaj-v3-runtime-AutoScalingGroup-…` alarms that AWS creates when the CPU 60 % target-tracking policy is attached to the Auto Scaling group: **AlarmHigh** (CPU high, add an instance) and **AlarmLow** (CPU below 42 %, remove an instance). Under light load **AlarmLow stays in ALARM almost all day. This is normal**, not an incident, and it cannot remove an instance because `MinSize` is 2 ([5.5](../5.5-compute-origin/)). Their action is the `ScaleOnCpu` scaling policy, so they send no SNS e-mail. Do not delete or edit them by hand, because Auto Scaling manages them. Typing `fcaj-v3` in the filter box does not hide them, because their names contain that text too, so the list shows 9 alarms: the seven above plus these two.
 
 ![CloudWatch alarms list](/images/5-Workshop/5.10-Testing-Validation/alarms-ok.png)
 
@@ -47,18 +47,18 @@ aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-audit --t
 
 | Flow | Test | Expected |
 |---|---|---|
-| ①② | Press F5 on `/`, `/login`, `/dashboard`, `/oauth2/redirect` | React page, no 403 |
-| ③ | `curl.exe -si https://<DOMAIN>/api/csrf` | 204 and a `Secure` `XSRF-TOKEN` cookie |
-| ③ | `curl.exe -m 10 -sI https://origin.<DOMAIN>/` from your machine | Timeout |
-| ④ | Sign in, create and edit data | No error |
-| ⑤ | Upload a 15 MB file, then refresh | File still there (S3, not local disk) |
-| ⑥–⑫ | One AI Assist request ([5.7](../5.7-ai-worker/)) | `SUCCEEDED`, both DLQs at 0 |
-| ⑬ | Forgot password to a verified address | OTP e-mail arrives |
-| ⑭ | Google and GitHub sign-in, 10 times each | No state error |
+| 1, 2 | Press F5 on `/`, `/login`, `/dashboard`, `/oauth2/redirect` | React page, no 403 |
+| 3 | `curl.exe -si https://<DOMAIN>/api/csrf` | 204 and a `Secure` `XSRF-TOKEN` cookie |
+| 3 | `curl.exe -m 10 -sI https://origin.<DOMAIN>/` from your machine | Timeout |
+| 4 | Sign in, create and edit data | No error |
+| 5 | Upload a 15 MB file, then refresh | File still there (S3, not local disk) |
+| 6-12 | One AI Assist request ([5.7](../5.7-ai-worker/)) | `SUCCEEDED`, both DLQs at 0 |
+| 13 | Forgot password to a verified address | OTP e-mail arrives |
+| 14 | Google and GitHub sign-in, 10 times each | No state error |
 
 #### Step 3. Read the logs
 
-**CloudWatch → Logs Insights**, log group `/fcaj/poc/backend`. Every line carries the request ID, so one request can be followed across the log:
+**CloudWatch > Logs Insights**, log group `/fcaj/poc/backend`. Every line carries the request ID, so one request can be followed across the log:
 
 ```sql
 fields @timestamp, @message
@@ -78,13 +78,13 @@ filter @type = "REPORT"
 
 *The Lambda query over the last 3 days, grouped by hour:*
 
-- *`jobs` is how many jobs ran in that hour; `avgMs` and `maxMs` are their duration, about 15–23 seconds per job.*
+- *`jobs` is how many jobs ran in that hour. `avgMs` and `maxMs` are their duration, about 15-23 seconds per job.*
 - *`maxMemMB` stays around 100 MB, so 512 MB leaves plenty of room. Lowering memory would not save much, since Lambda CPU also scales with memory.*
 - *The 1.91 ms row is an invocation far too short to have called DeepSeek, so it is not a reviewed job.*
 
 #### Step 4. Error scenarios
 
-**A. One instance dies during use.** In **EC2 → Instances**, terminate one `fcaj-v3-api` instance while using the site.
+**A. One instance dies during use.** In **EC2 > Instances**, terminate one `fcaj-v3-api` instance while using the site.
 
 - Expected: the site keeps working through the other AZ. In **Target groups**, the target goes `draining`, then the Auto Scaling group launches a replacement that turns `healthy` after about 5 minutes.
 - Metric: `HealthyHostCount` drops from 2 to 1, then returns to 2. `no-healthy-host` does **not** fire, because one target is still healthy.
@@ -93,8 +93,8 @@ filter @type = "REPORT"
 
 *The Auto Scaling group activity history (read bottom-up):*
 
-1. *24 Nov, 22:03: first deploy with `min 1, max 2, desired 1`; the group launches the first instance ([5.5](../5.5-compute-origin/), step 1).*
-2. *25 Nov, 09:43: redeploy with `min 2, max 2, desired 2`; the group launches a second instance in the other AZ (step 3).*
+1. *24 Nov, 22:03: first deploy with `min 1, max 2, desired 1`. The group launches the first instance ([5.5](../5.5-compute-origin/), step 1).*
+2. *25 Nov, 09:43: redeploy with `min 2, max 2, desired 2`. The group launches a second instance in the other AZ (step 3).*
 3. *25 Nov, 09:57:59: the group registers that the first instance was terminated (the periodic EC2 health check notices about 2 minutes after the ALB, see the chart below) and takes it out of service.*
 4. *25 Nov, 09:58:01: only **2 seconds** later the group launches a replacement "in response to an unhealthy instance needing to be replaced". Meanwhile the instance in the other AZ keeps serving requests.*
 
@@ -104,7 +104,7 @@ filter @type = "REPORT"
 
 *Target group `HealthyHostCount` (Minimum, 1-minute period, Vietnam time, 25 Nov):*
 
-- *09:40–09:48: 1, while the group had a single instance. The second instance, launched at 09:43, needs about 5 minutes to boot, release and pass the health check.*
+- *09:40-09:48: 1, while the group had a single instance. The second instance, launched at 09:43, needs about 5 minutes to boot, release and pass the health check.*
 - *09:49: up to 2, one instance per AZ.*
 - *09:56: down to 1 as soon as one instance is terminated. The ALB stops sending it requests, and every request goes to the instance in the other AZ.*
 - *10:03: back to 2 when the replacement (launched at 09:58) passes the `/health/ready` check.*
@@ -118,28 +118,28 @@ filter @type = "REPORT"
 ```
 
 - Expected with `LoginLimitMode=Block`: once WAF has evaluated the rate (it can take a minute or two), responses change from 401/403 (CSRF) to **403 from WAF**.
-- Metric: **WAF → Web ACLs → fcaj-v3 → Traffic overview**, rule `login-attempts` shows blocked requests. In Count mode the same rule shows counted requests and nothing is blocked.
+- Metric: **WAF > Web ACLs > fcaj-v3 > Traffic overview**, rule `login-attempts` shows blocked requests. In Count mode the same rule shows counted requests and nothing is blocked.
 
 ![WAF sampled requests for login-attempts](/images/5-Workshop/5.10-Testing-Validation/waf-login-attempts.png)
 
-*WAF → `fcaj-v3` → **Sampled requests**, metric `login-attempts`, after running scenario B twice (120 then 90 requests):*
+*WAF > `fcaj-v3` > **Sampled requests**, metric `login-attempts`, after running scenario B twice (120 then 90 requests):*
 
 - *Every sampled request is `POST /api/auth/login` with action **COUNT**: the rule saw the IP pass 100 requests in 5 minutes but, in Count mode, let them through. The backend itself answered 403 (CSRF), so nothing was signed in.*
-- *A single burst of 120 requests was not always enough for samples to appear, because WAF needs time to evaluate the rate; a second, slower burst made the rule match.*
+- *A single burst of 120 requests was not always enough for samples to appear, because WAF needs time to evaluate the rate. A second, slower burst made the rule match.*
 - *With `LoginLimitMode=Block` the action column shows **BLOCK** instead.*
 - *The source IP column is masked.*
 
-**C. An AI job keeps failing.** The worker reports a failed record back to SQS, which retries it; after 5 receives the message moves to the Job DLQ. To test the whole alert path without waiting for five visibility timeouts, set the alarm state by hand:
+**C. An AI job keeps failing.** The worker reports a failed record back to SQS, which retries it. After 5 receives the message moves to the Job DLQ. To test the whole alert path without waiting for five visibility timeouts, set the alarm state by hand:
 
 ```powershell
 aws cloudwatch set-alarm-state --region ap-southeast-1 --alarm-name fcaj-v3-ai-job-dlq --state-value ALARM --state-reason "Workshop test"
 ```
 
-- Expected: an e-mail from SNS within a minute; the alarm returns to OK at the next evaluation because the DLQ is empty.
-- When a real message lands in the DLQ, read the Lambda log for its `jobId`, fix the cause, then use **SQS → fcaj-poc-ai-jobs-dlq → Start DLQ redrive** to send it back.
+- Expected: an e-mail from SNS within a minute. The alarm returns to OK at the next evaluation because the DLQ is empty.
+- When a real message lands in the DLQ, read the Lambda log for its `jobId`, fix the cause, then use **SQS > fcaj-poc-ai-jobs-dlq > Start DLQ redrive** to send it back.
 
-**D. A bad release.** Push a commit whose image fails `/health/ready`. The pipeline stops after the first instance, writes the previous release back and redeploys it; the second instance never runs the bad image and the site stays up.
+**D. A bad release.** Push a commit whose image fails `/health/ready`. The pipeline stops after the first instance, writes the previous release back and redeploys it. The second instance never runs the bad image and the site stays up.
 
 #### Step 5. Audit
 
-**CloudTrail → Event history**: filter on `Event name = SendCommand` to see who released what and when, or `PutParameter` to see configuration changes. Secret values never appear in these records.
+**CloudTrail > Event history**: filter on `Event name = SendCommand` to see who released what and when, or `PutParameter` to see configuration changes. Secret values never appear in these records.

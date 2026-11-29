@@ -40,5 +40,3 @@ Week 11 (11/23/2026 to 11/28/2026) was the integration week before the project d
 
 * Keeping work on a local branch for two weeks made the final PR large (more than 30 files for the theme alone). Smaller PRs pushed every few days would have been easier to review.
 * A demo selector is a frontend feature, but it needed backend seed data and an endpoint too. I had to read and write some Spring Boot code to make it work.
-
-<!-- [TO CONFIRM: check day 2 and day 7, then remove this line.] -->

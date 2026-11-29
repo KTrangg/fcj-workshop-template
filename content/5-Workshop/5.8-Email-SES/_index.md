@@ -10,7 +10,7 @@ SEAL sends password-reset codes and contest notifications. Amazon SES sends them
 
 #### Step 1. Deploy the SES stack
 
-`TestRecipient` is an address you own; SES sends it a verification link.
+`TestRecipient` is an address you own. SES sends it a verification link.
 
 ```powershell
 aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-ses --template-file infra/v3/ses.yaml --parameter-overrides DomainName=<DOMAIN> HostedZoneId=<ZONE_ID> TestRecipient=<YOUR_EMAIL>
@@ -24,7 +24,7 @@ The template creates, all in the Route 53 hosted zone:
 | Custom MAIL FROM `mail.<DOMAIN>` (MX + SPF) | SPF alignment for bounces |
 | DMARC `p=none` | Receivers report results without rejecting mail yet |
 
-Click the link SES sends to `TestRecipient`. In **SES → Identities**, the domain must show **Verified** and DKIM **Successful**.
+Click the link SES sends to `TestRecipient`. In **SES > Identities**, the domain must show **Verified** and DKIM **Successful**.
 
 ![SES domain identity, DKIM and MAIL FROM](/images/5-Workshop/5.8-Email-SES/ses-identity.png)
 

@@ -40,5 +40,3 @@ Tuần 11 (23/11/2026 đến 28/11/2026) là tuần tích hợp trước hạn c
 
 * Để code trên nhánh local suốt hai tuần khiến PR cuối rất lớn (riêng phần theme đã hơn 30 file). Nếu push PR nhỏ vài ngày một lần thì review dễ hơn nhiều.
 * Bộ chọn demo là tính năng frontend nhưng vẫn cần dữ liệu seed và endpoint ở backend. Tôi phải đọc và viết thêm một ít code Spring Boot để nó chạy được.
-
-<!-- [CẦN XÁC NHẬN: kiểm tra thứ 2 và thứ 7, rồi xóa dòng này.] -->

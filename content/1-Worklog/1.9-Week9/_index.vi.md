@@ -36,5 +36,3 @@ Trong tuần 9 (09/11/2026 đến 13/11/2026), pipeline phát hành của Issue 
 
 * Vì CI chạy test frontend cho cả nhóm, tôi nên chạy `npm test` trước khi push chứ không phải sau.
 * Một chi tiết vui như mascot vẫn cần có test và không được che nội dung chính của trang.
-
-<!-- [CẦN XÁC NHẬN: phần landing page được commit ngày 24/11, hãy kiểm tra lại những ngày bạn thật sự làm trong tuần này, rồi xóa dòng này.] -->

@@ -40,5 +40,3 @@ Trong tuần 10 (16/11/2026 đến 20/11/2026), tôi làm phần dashboard mà m
 
 * Gom logic giai đoạn vào một helper có test dễ hơn nhiều so với sửa cùng một phép so sánh ngày ở năm component.
 * Component dùng chung giúp làm mới giao diện nhanh hơn, nhưng sau mỗi thay đổi phải kiểm tra lại mọi màn hình đang dùng nó.
-
-<!-- [CẦN XÁC NHẬN: phần dashboard được commit ngày 25/11, hãy kiểm tra lại ngày làm, và xác nhận ngày đăng Blog 2 (19/11), rồi xóa dòng này.] -->

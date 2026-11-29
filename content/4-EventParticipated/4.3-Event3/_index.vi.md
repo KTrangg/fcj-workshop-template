@@ -56,8 +56,10 @@ Hùng Trần từ NAB chia sẻ con đường trở thành kỹ sư Kubernetes v
 
 ### Cảm nhận
 
-Phần chia sẻ về software factory hữu ích nhất với tôi. Nhóm tôi cũng dùng AI trong dự án, và nguyên tắc giữ mỗi thay đổi nhỏ chính là điều tôi chưa làm được ở tuần 11, khi PR dashboard của tôi phình ra hàng chục file. Phần nói về gọi AI đồng bộ cũng giúp tôi tự giải thích vì sao luồng AI của nhóm phải đi qua hàng đợi.
+Phần chia sẻ về software factory hữu ích nhất với tôi. Dự án của nhóm tôi cũng có phần AI, và nguyên tắc giữ mỗi thay đổi nhỏ chính là điều tôi chưa làm được ở tuần 11, khi PR dashboard của tôi phình ra hàng chục file. Phần nói về gọi AI đồng bộ cũng giúp tôi tự giải thích vì sao luồng AI của nhóm phải đi qua hàng đợi.
 
-![Nhóm tôi tại Community Day 2026.](/images/4-EventParticipated/4.3-Event3/group-check-in.jpg)
+![Ảnh check-in cùng nhóm tại Community Day 2026, tôi đứng bên phải.](/images/4-EventParticipated/4.3-Event3/group-check-in.jpg)
 
-<!-- [CẦN XÁC NHẬN: kiểm tra lại chủ đề của diễn giả và phần cảm nhận, thay ảnh nhóm bằng ảnh của bạn nếu cần, rồi xóa dòng này.] -->
+![Đăng ký FCAJ Community Day của tôi trên Luma, trạng thái đã tham dự.](/images/4-EventParticipated/4.3-Event3/luma-attended.jpg)
+
+*Đăng ký của tôi trên Luma cho FCAJ Community Day, trạng thái "Bạn đã tham dự".*

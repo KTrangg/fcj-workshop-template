@@ -8,7 +8,8 @@ pre: " <b> 3.3. </b> "
 
 ### Thông tin bài đăng
 
-- **Tác giả:** Nguyễn Huỳnh Minh Nhật, bạn cùng nhóm trong dự án FCAJ Hackathon System
+- **Tác giả:** Nguyễn Huỳnh Minh Nhật (SE200024), bạn cùng nhóm trong dự án FCAJ Hackathon System
+- **Tóm tắt và nhận xét cá nhân:** Nguyễn Huỳnh Khánh Trang (SE200942)
 - **Ngày đăng:** 19/11/2026
 - **Nhóm:** AWS Study Group VN
 - **Ghi nhận:** Đưa vào báo cáo dưới dạng blog nhóm

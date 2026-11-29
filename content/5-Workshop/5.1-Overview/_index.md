@@ -10,9 +10,9 @@ pre: " <b> 5.1. </b> "
 
 A hackathon has a short, intense life: a few quiet months, then a contest month where hundreds of students register, submit and get judged within days. Judges read dozens of repositories under time pressure. SEAL must therefore:
 
-- stay available during the contest, even if one server or one Availability Zone fails;
-- keep student data and secrets private;
-- cost little between seasons and scale up only for the contest;
+- stay available during the contest, even if one server or one Availability Zone fails,
+- keep student data and secrets private,
+- cost little between seasons and scale up only for the contest,
 - never let a slow AI model block the judge's screen.
 
 #### What you will build
@@ -21,7 +21,7 @@ A hackathon has a short, intense life: a few quiet months, then a contest month 
 |---|---|---|
 | Edge | Route 53, CloudFront, WAF, ACM (us-east-1) | One HTTPS entry point, static files from S3, API calls forwarded to the origin |
 | Network | VPC, subnets in 2 AZs, Internet Gateway, NAT Gateway, S3 Gateway Endpoint | Public, private app and private DB tiers |
-| Compute | ALB, ACM (ap-southeast-1), EC2 Auto Scaling, Systems Manager | Spring Boot API on 1–2 instances, deployed without SSH |
+| Compute | ALB, ACM (ap-southeast-1), EC2 Auto Scaling, Systems Manager | Spring Boot API on 1-2 instances, deployed without SSH |
 | Data | RDS for MySQL, S3, Parameter Store | Relational data, uploads and AI snapshots, encrypted configuration |
 | AI | SQS (jobs, results, two DLQs), Lambda | Asynchronous repository analysis |
 | Operations | CloudWatch, SNS, Budgets, CloudTrail, ECR, GitHub Actions | Alarms, cost alerts, audit, CI/CD |
@@ -38,6 +38,6 @@ Each lab deploys one CloudFormation stack, in the same order the team used for p
 
 **Notes:** All templates live in the team repository under `infra/cloudformation/` and `infra/v3/`. Values such as the account ID, hosted zone ID, secrets and instance IDs are written as placeholders (`<ACCOUNT_ID>`, `<ZONE_ID>`, `<DOMAIN>`…). Replace them with your own values and never commit real secrets.
 
-**Estimated time:** 3–4 hours (most of it waiting for RDS, certificates and CloudFront).
+**Estimated time:** 3-4 hours (most of it waiting for RDS, certificates and CloudFront).
 
-**Estimated cost:** about USD 5 per day while the runtime stack is running; see [5.11](../5.11-cost/).
+**Estimated cost:** about USD 5 per day while the runtime stack is running. See [5.11](../5.11-cost/).

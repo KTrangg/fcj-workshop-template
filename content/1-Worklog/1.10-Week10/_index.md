@@ -40,5 +40,3 @@ In Week 10 (11/16/2026 to 11/20/2026), I worked on the dashboards that each role
 
 * Putting the phase logic in one tested helper was easier than fixing the same date check in five components.
 * Shared components make a redesign faster, but every screen that uses them has to be checked again after a change.
-
-<!-- [TO CONFIRM: the dashboard work was committed on 11/25, so check the days, and confirm the Blog 2 date (11/19), then remove this line.] -->

@@ -8,7 +8,7 @@ pre: " <b> 3.1. </b> "
 
 ### Publication details
 
-- **Author:** Nguyen Huynh Khanh Trang
+- **Author:** Nguyen Huynh Khanh Trang (SE200942)
 - **Published:** 11/04/2026, 1:37 p.m.
 - **Group:** AWS Study Group VN
 - **Original post (Vietnamese):** [Read on Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2325113631586929)

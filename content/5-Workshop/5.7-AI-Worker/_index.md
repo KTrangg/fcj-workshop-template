@@ -16,7 +16,7 @@ A message that fails 5 times moves to a **dead-letter queue**, where a CloudWatc
 
 #### Step 1. Store the DeepSeek key
 
-In **Systems Manager → Parameter Store → Create parameter**, create `/fcaj/v3/worker/deepseek-api-key`, type **SecureString**, and paste the key there. Do not pass it on the command line, where it would stay in the shell history.
+In **Systems Manager > Parameter Store > Create parameter**, create `/fcaj/v3/worker/deepseek-api-key`, type **SecureString**, and paste the key there. Do not pass it on the command line, where it would stay in the shell history.
 
 #### Step 2. Package and deploy the worker
 
@@ -69,7 +69,7 @@ aws ssm send-command --region ap-southeast-1 --document-name AWS-RunShellScript 
 sudo bash ai-smoke.sh on
 ```
 
-Sign in as one of the judges it prints, open the submission and click **AI Assist**. The job goes `QUEUED` → `SUCCEEDED` within about a minute. Restore the rows afterwards:
+Sign in as one of the judges it prints, open the submission and click **AI Assist**. The job moves from `QUEUED` to `SUCCEEDED` within about a minute. Restore the rows afterwards:
 
 ```bash
 sudo bash ai-smoke.sh off
@@ -87,4 +87,4 @@ sudo bash ai-smoke.sh off
 
 ![CloudWatch log stream of the Lambda worker](/images/5-Workshop/5.7-AI-Worker/lambda-log.png)
 
-*A log stream in `/aws/lambda/fcaj-v3-ai-worker` with two jobs. Each job is a `START` / `END` / `REPORT` group; the `REPORT` line gives the billed duration (here about 18–23 seconds, mostly waiting for DeepSeek) and **Max Memory Used** of about 100 MB, well below the 512 MB configured. No API key appears in the log.*
+*A log stream in `/aws/lambda/fcaj-v3-ai-worker` with two jobs. Each job is a `START` / `END` / `REPORT` group. The `REPORT` line gives the billed duration (here about 18-23 seconds, mostly waiting for DeepSeek) and **Max Memory Used** of about 100 MB, well below the 512 MB configured. No API key appears in the log.*

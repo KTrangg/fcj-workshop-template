@@ -26,13 +26,13 @@ aws s3 cp dist/index.html s3://fcaj-v3-web-<ACCOUNT_ID>-ap-southeast-1/index.htm
 
 #### Step 2. Deploy the edge stack
 
-Go back to the repository root. `<WEB_BUCKET_DOMAIN>` is the `WebBucketDomain` output of the base stack; `$ORIGIN` is still set from [5.5](../5.5-compute-origin/).
+Go back to the repository root. `<WEB_BUCKET_DOMAIN>` is the `WebBucketDomain` output of the base stack. `$ORIGIN` is still set from [5.5](../5.5-compute-origin/).
 
 ```powershell
 aws cloudformation deploy --region us-east-1 --stack-name fcaj-v3-edge --template-file infra/v3/edge.yaml --parameter-overrides DomainName=<DOMAIN> HostedZoneId=<ZONE_ID> WebBucketDomain=<WEB_BUCKET_DOMAIN> OriginSecret=$ORIGIN
 ```
 
-CloudFront takes 5–15 minutes. The template creates:
+CloudFront takes 5-15 minutes. The template creates:
 
 **ACM certificate** for `<DOMAIN>`, validated in the hosted zone.
 
@@ -52,7 +52,7 @@ CloudFront takes 5–15 minutes. The template creates:
 | `/oauth2/authorization/*`, `/login/oauth2/*` | api | CachingDisabled | OAuth start and callback |
 | `/uploads/*` | api | CachingDisabled | GET and HEAD only |
 
-**Notes:** Do not route `/oauth2/*` or `/login/*` as a whole: the React app owns `/oauth2/redirect` and `/login`. Also, the classic "403/404 → index.html" custom error page would turn every API error into an HTML 200 page; the CloudFront Function applies to the S3 behavior only, so API errors stay JSON.
+**Notes:** Do not route `/oauth2/*` or `/login/*` as a whole: the React app owns `/oauth2/redirect` and `/login`. Also, the classic "403/404 to index.html" custom error page would turn every API error into an HTML 200 page. The CloudFront Function applies to the S3 behavior only, so API errors stay JSON.
 
 **AWS WAF web ACL `fcaj-v3`**
 
@@ -76,7 +76,7 @@ aws cloudformation deploy --region us-east-1 --stack-name fcaj-v3-edge --templat
 
 *The distribution's five behaviors. CloudFront evaluates them by **Precedence** from 0 and uses the first match:*
 
-- *0–3 (`/api/*`, `/oauth2/authorization/*`, `/login/oauth2/*`, `/uploads/*`) go to the **api** origin (ALB) with **CachingDisabled**, since the data is dynamic and per user. **AllViewer** forwards the viewer's headers, cookies and query strings to the backend, so sessions and CSRF work.*
+- *0-3 (`/api/*`, `/oauth2/authorization/*`, `/login/oauth2/*`, `/uploads/*`) go to the **api** origin (ALB) with **CachingDisabled**, since the data is dynamic and per user. **AllViewer** forwards the viewer's headers, cookies and query strings to the backend, so sessions and CSRF work.*
 - *4, **Default (\*)**, goes to the **web** origin (S3 through OAC) with **CachingOptimized**: React's static files are cached at the edge.*
 - *Every behavior uses **Redirect HTTP to HTTPS**. The **SecurityHeadersPolicy** (HSTS, `X-Content-Type-Options`, `X-Frame-Options`…) is attached to the API, uploads and the website. The two OAuth behaviors do not carry it, since their responses are only redirects to Google/GitHub or back to the React page.*
 - *Only the two Spring Security OAuth paths are routed, never the wider `/oauth2/*` or `/login/*`, because `/oauth2/redirect` and `/login` are React pages ([5.12](../5.12-troubleshooting/)).*
@@ -86,8 +86,8 @@ aws cloudformation deploy --region us-east-1 --stack-name fcaj-v3-edge --templat
 
 *The `fcaj-v3` web ACL (scope **Global (CloudFront)**) lists its five rules in priority order:*
 
-- *`ip-reputation`, `known-bad-inputs` and `common` are AWS managed rule groups (priority 0–2) that block known bad IPs, exploit patterns and common web attacks.*
-- *`login-attempts` (priority 3) limits the sign-in and OTP paths to 100 requests per IP in 5 minutes. The rule first ran in Count mode to check real traffic without blocking anyone ([5.10](../5.10-testing-validation/)); after the demo it was switched to **Block** with `LoginLimitMode=Block`, so the *Running in Count mode* label no longer shows under it.*
+- *`ip-reputation`, `known-bad-inputs` and `common` are AWS managed rule groups (priority 0-2) that block known bad IPs, exploit patterns and common web attacks.*
+- *`login-attempts` (priority 3) limits the sign-in and OTP paths to 100 requests per IP in 5 minutes. The rule first ran in Count mode to check real traffic without blocking anyone ([5.10](../5.10-testing-validation/)). After the demo it was switched to **Block** with `LoginLimitMode=Block`, so the *Running in Count mode* label no longer shows under it.*
 - *`login-rate` (priority 4) blocks an IP that sends more than 300 requests in 5 minutes.*
 - *The WCU badges show how much web ACL capacity each rule uses.*
 

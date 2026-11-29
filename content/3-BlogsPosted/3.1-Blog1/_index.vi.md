@@ -8,7 +8,7 @@ pre: " <b> 3.1. </b> "
 
 ### Thông tin bài đăng
 
-- **Tác giả:** Nguyễn Huỳnh Khánh Trang
+- **Tác giả:** Nguyễn Huỳnh Khánh Trang (SE200942)
 - **Ngày đăng:** 04/11/2026, 13:37
 - **Nhóm:** AWS Study Group VN
 - **Bài gốc:** [Xem trên Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2325113631586929)

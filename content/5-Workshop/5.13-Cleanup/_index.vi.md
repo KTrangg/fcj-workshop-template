@@ -38,7 +38,7 @@ Xóa theo thứ tự ngược với lúc tạo, chờ từng stack xóa xong (`a
 | 5 | `fcaj-v3-edge` | **us-east-1** | CloudFront mất khoảng 15 phút để tắt |
 | 6 | `fcaj-v3-runtime` | ap-southeast-1 | |
 | 7 | `fcaj-v3-audit` | ap-southeast-1 | Dừng CloudTrail |
-| 8 | `fcaj-v3-base` | ap-southeast-1 | Tắt deletion protection của RDS trước; snapshot cuối được giữ lại |
+| 8 | `fcaj-v3-base` | ap-southeast-1 | Tắt deletion protection của RDS trước. Snapshot cuối được giữ lại |
 | 9 | `fcaj-poc` | ap-southeast-1 | |
 
 ```powershell
@@ -52,16 +52,16 @@ Một số tài nguyên có `DeletionPolicy: Retain` hoặc `Snapshot` để l�
 
 | Tài nguyên | Cách xóa |
 |---|---|
-| Bucket web `fcaj-v3-web-…` và bucket dữ liệu `fcaj-poc-data-…` (có versioning) | S3 console → **Empty** (xóa mọi version) → **Delete** |
-| Hàng đợi SQS `fcaj-poc-ai-*` (4 hàng đợi) | SQS console → Delete |
+| Bucket web `fcaj-v3-web-…` và bucket dữ liệu `fcaj-poc-data-…` (có versioning) | S3 console > **Empty** (xóa mọi version) > **Delete** |
+| Hàng đợi SQS `fcaj-poc-ai-*` (4 hàng đợi) | SQS console > Delete |
 | ECR repository `fcaj-poc-backend` | `aws ecr delete-repository --repository-name fcaj-poc-backend --force` |
-| Log group `/fcaj/poc/backend` | CloudWatch → Log groups → Delete |
-| Snapshot cuối và snapshot thủ công của RDS | RDS → Snapshots → Delete (mỗi snapshot tốn phí lưu trữ hằng tháng) |
+| Log group `/fcaj/poc/backend` | CloudWatch > Log groups > Delete |
+| Snapshot cuối và snapshot thủ công của RDS | RDS > Snapshots > Delete (mỗi snapshot tốn phí lưu trữ hằng tháng) |
 | Tham số `/fcaj/v3/*` | `aws ssm delete-parameters --names …` |
 | Hosted zone Route 53 | Xóa các bản ghi còn lại rồi xóa zone (0,50 USD/tháng khi còn tồn tại). Trỏ tên miền về DNS của nhà đăng ký nếu vẫn dùng tiếp. |
 
 #### Kiểm tra cuối
 
-- **Billing → Bills**: ngày hôm sau không còn phí đang chạy cho EC2, NAT gateway, ELB, RDS.
+- **Billing > Bills**: ngày hôm sau không còn phí đang chạy cho EC2, NAT gateway, ELB, RDS.
 - **Resource Explorer** hoặc **Tag Editor** tìm `fcaj` ở cả hai region không còn gì ngoài thứ bạn chủ đích giữ.
 - **Cost Explorer**, nhóm theo dịch vụ, giảm về gần 0 trong 48 giờ.

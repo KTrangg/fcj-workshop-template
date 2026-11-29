@@ -26,13 +26,13 @@ aws s3 cp dist/index.html s3://fcaj-v3-web-<ACCOUNT_ID>-ap-southeast-1/index.htm
 
 #### Bước 2. Triển khai stack edge
 
-Quay về thư mục gốc của repository. `<WEB_BUCKET_DOMAIN>` là output `WebBucketDomain` của stack base; biến `$ORIGIN` vẫn còn từ bước [5.5](../5.5-compute-origin/).
+Quay về thư mục gốc của repository. `<WEB_BUCKET_DOMAIN>` là output `WebBucketDomain` của stack base. Biến `$ORIGIN` vẫn còn từ bước [5.5](../5.5-compute-origin/).
 
 ```powershell
 aws cloudformation deploy --region us-east-1 --stack-name fcaj-v3-edge --template-file infra/v3/edge.yaml --parameter-overrides DomainName=<DOMAIN> HostedZoneId=<ZONE_ID> WebBucketDomain=<WEB_BUCKET_DOMAIN> OriginSecret=$ORIGIN
 ```
 
-CloudFront mất 5–15 phút. Template tạo:
+CloudFront mất 5-15 phút. Template tạo:
 
 **Chứng chỉ ACM** cho `<DOMAIN>`, xác thực trong hosted zone.
 
@@ -52,7 +52,7 @@ CloudFront mất 5–15 phút. Template tạo:
 | `/oauth2/authorization/*`, `/login/oauth2/*` | api | CachingDisabled | Bắt đầu và callback OAuth |
 | `/uploads/*` | api | CachingDisabled | Chỉ GET và HEAD |
 
-**Lưu ý:** Không route cả `/oauth2/*` hay `/login/*`: React đang dùng `/oauth2/redirect` và `/login`. Ngoài ra, cách quen thuộc "403/404 → index.html" bằng custom error page sẽ biến mọi lỗi API thành trang HTML 200; CloudFront Function chỉ gắn vào behavior S3, nên lỗi API vẫn là JSON.
+**Lưu ý:** Không route cả `/oauth2/*` hay `/login/*`: React đang dùng `/oauth2/redirect` và `/login`. Ngoài ra, cách quen thuộc "403/404 đến index.html" bằng custom error page sẽ biến mọi lỗi API thành trang HTML 200. CloudFront Function chỉ gắn vào behavior S3, nên lỗi API vẫn là JSON.
 
 **AWS WAF web ACL `fcaj-v3`**
 
@@ -76,7 +76,7 @@ aws cloudformation deploy --region us-east-1 --stack-name fcaj-v3-edge --templat
 
 *Năm behavior của distribution, CloudFront xét theo thứ tự **Precedence** từ 0 và dùng behavior đầu tiên khớp:*
 
-- *0–3 (`/api/*`, `/oauth2/authorization/*`, `/login/oauth2/*`, `/uploads/*`) đi tới origin **api** (ALB) với **CachingDisabled**, vì đây là dữ liệu động và riêng từng người dùng. **AllViewer** chuyển nguyên header, cookie và query string của người dùng tới backend, nên phiên đăng nhập và CSRF hoạt động.*
+- *0-3 (`/api/*`, `/oauth2/authorization/*`, `/login/oauth2/*`, `/uploads/*`) đi tới origin **api** (ALB) với **CachingDisabled**, vì đây là dữ liệu động và riêng từng người dùng. **AllViewer** chuyển nguyên header, cookie và query string của người dùng tới backend, nên phiên đăng nhập và CSRF hoạt động.*
 - *4, **Default (\*)**, đi tới origin **web** (S3 qua OAC) với **CachingOptimized**: file tĩnh của React được cache tại edge.*
 - *Mọi behavior đều **Redirect HTTP to HTTPS**. **SecurityHeadersPolicy** (HSTS, `X-Content-Type-Options`, `X-Frame-Options`…) gắn trên API, file upload và trang web. Hai behavior OAuth không gắn policy này, vì response của chúng chỉ là redirect sang Google/GitHub hoặc quay về trang React.*
 - *Chỉ route đúng hai đường dẫn OAuth của Spring Security, không mở rộng thành `/oauth2/*` hay `/login/*`, vì `/oauth2/redirect` và `/login` là trang của React ([5.12](../5.12-troubleshooting/)).*
@@ -86,8 +86,8 @@ aws cloudformation deploy --region us-east-1 --stack-name fcaj-v3-edge --templat
 
 *Web ACL `fcaj-v3` (phạm vi **Global (CloudFront)**) có năm rule, xếp theo thứ tự ưu tiên:*
 
-- *`ip-reputation`, `known-bad-inputs` và `common` là các managed rule group của AWS (ưu tiên 0–2), chặn IP xấu đã biết, mẫu khai thác lỗ hổng và các kiểu tấn công web phổ biến.*
-- *`login-attempts` (ưu tiên 3) giới hạn đường dẫn đăng nhập và OTP ở 100 request mỗi IP trong 5 phút. Ban đầu rule chạy ở chế độ Count để xem lưu lượng thật mà không chặn nhầm ai ([5.10](../5.10-testing-validation/)); sau buổi demo rule được chuyển sang **Block** bằng `LoginLimitMode=Block`, nên dưới tên rule không còn dòng *Running in Count mode*.*
+- *`ip-reputation`, `known-bad-inputs` và `common` là các managed rule group của AWS (ưu tiên 0-2), chặn IP xấu đã biết, mẫu khai thác lỗ hổng và các kiểu tấn công web phổ biến.*
+- *`login-attempts` (ưu tiên 3) giới hạn đường dẫn đăng nhập và OTP ở 100 request mỗi IP trong 5 phút. Ban đầu rule chạy ở chế độ Count để xem lưu lượng thật mà không chặn nhầm ai ([5.10](../5.10-testing-validation/)). Sau buổi demo rule được chuyển sang **Block** bằng `LoginLimitMode=Block`, nên dưới tên rule không còn dòng *Running in Count mode*.*
 - *`login-rate` (ưu tiên 4) chặn IP gửi quá 300 request trong 5 phút.*
 - *Nhãn WCU cho biết mỗi rule dùng bao nhiêu capacity của web ACL.*
 

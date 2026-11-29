@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-I joined the Workforce Bootcamp, First Cloud AI Journey at Amazon Web Services Vietnam (class AWS092026) on 09/14/2026. The internship runs until 12/18/2026, so this page reflects what I have done up to 11/29/2026, the deadline of our team project.
+I joined the Workforce Bootcamp, First Cloud AI Journey at Amazon Web Services Vietnam (class AWS092026) on 09/14/2026. The internship runs until 12/14/2026, so this page reflects what I have done up to 11/29/2026, the deadline of our team project.
 
 ### Where I started and where I am now
 
@@ -14,7 +14,7 @@ I came in as a Software Engineering student who had mostly built web interfaces 
 
 The first four weeks filled that gap with hands-on labs: IAM and MFA, AWS Budgets, VPC and Hybrid DNS, Transit Gateway, EC2, S3, CloudFront and AWS Backup. When the FCAJ Hackathon System project started in Week 5, I took the Frontend role. That role turned out to be more about the cloud than I expected. I chose S3 + CloudFront for hosting in Week 6, learned why `VITE_API_URL` is fixed at build time, and later reviewed the private CloudFront setup that Backend 2 built.
 
-My most visible output is in Week 11: two merged pull requests. [PR #31](https://github.com/nhatnhm1405/fcaj-hackathon-system/commit/237d654) gave the web app its FCAJ landing page, logo and Our Team page. [PR #33](https://github.com/nhatnhm1405/fcaj-hackathon-system/commit/3760f17) refreshed the dashboards of every role, added an event phase helper with tests, a demo phase selector for coordinators and a light theme. Outside the project I posted two blogs about S3 uploads and attended three events. Details are in the [Worklog]({{< relref "1-Worklog" >}}), [Blogs Posted]({{< relref "3-BlogsPosted" >}}) and [Events Participated]({{< relref "4-EventParticipated" >}}).
+My most visible output is in Week 11: two merged pull requests. [PR #31](https://github.com/nhatnhm1405/fcaj-hackathon-system/commit/237d654) gave the web app its FCAJ landing page, logo and Our Team page. [PR #33](https://github.com/nhatnhm1405/fcaj-hackathon-system/commit/3760f17) refreshed the dashboards of every role, added an event phase helper with tests, a demo phase selector for coordinators and a light theme. Outside the project I posted two blogs about S3 uploads and attended four events. Details are in the [Worklog]({{< relref "1-Worklog" >}}), [Blogs Posted]({{< relref "3-BlogsPosted" >}}) and [Events Participated]({{< relref "4-EventParticipated" >}}).
 
 ### Self-assessment table
 
@@ -35,13 +35,13 @@ My most visible output is in Week 11: two merged pull requests. [PR #31](https:/
 
 ### What went well
 
-* **Tests came with the features.** The event phase helper and the mascot both have Vitest tests, so CI protects them when someone else changes the code.
-* **Reading before building.** In Week 7 I read the job states and the contract first, so I did not invent states the API never returns.
-* **Connecting the blogs to the project.** Both blog topics came from questions I had while working on file uploads in the web app.
+* Tests came with the features. The event phase helper and the mascot both have Vitest tests, so CI protects them when someone else changes the code.
+* Reading before building. In Week 7 I read the job states and the contract first, so I did not invent states the API never returns.
+* Connecting the blogs to the project. Both blog topics came from questions I had while working on file uploads in the web app.
 
 ### What I need to improve
 
-* **Push small and often.** I kept the landing page and the dashboards on a local branch for about two weeks, which made PR #33 touch more than 50 files. From now on I want to open a pull request every two or three days, even if the feature is not complete, so the team can review it in small pieces.
-* **Say what I am doing.** A short comment in the GitHub issue at the end of each working day ("done", "next", "blocked by") would have shown my progress in Weeks 7 to 10, when there were no commits from me.
-* **Finish the cloud side of my role.** Before the internship ends I want to do one complete frontend release myself: build with the correct `VITE_API_URL`, upload to S3, invalidate CloudFront and check the site on the real domain.
-* **Ask earlier.** When I depend on another teammate's API, I should ask for a mock response or a date on the first day instead of waiting until it is ready.
+* Push small and often. I kept the landing page and the dashboards on a local branch for about two weeks, which made PR #33 touch more than 50 files. From now on I want to open a pull request every two or three days, even if the feature is not complete, so the team can review it in small pieces.
+* Say what I am doing. A short comment in the GitHub issue at the end of each working day ("done", "next", "blocked by") would have shown my progress in Weeks 7 to 10, when there were no commits from me.
+* Finish the cloud side of my role. Before the internship ends I want to do one complete frontend release myself: build with the correct `VITE_API_URL`, upload to S3, invalidate CloudFront and check the site on the real domain.
+* Ask earlier. When I depend on another teammate's API, I should ask for a mock response or a date on the first day instead of waiting until it is ready.

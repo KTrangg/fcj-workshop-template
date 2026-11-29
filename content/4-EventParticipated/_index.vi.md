@@ -44,3 +44,16 @@ Trong quá trình thực tập, tôi đã tham gia các sự kiện công nghệ
 &emsp;**Vai trò trong sự kiện:** Người tham dự<br>
 
 &emsp;**Nội dung và giá trị:** Sáu phần chia sẻ từ thành viên FCAJ, CloudThinker, STYL Solutions và NAB về học AWS, quy trình AI agent, web serverless và mã nguồn mở. Bài học trọng tâm là giữ mỗi thay đổi nhỏ, điều tôi muốn áp dụng cho chính các pull request của mình.
+
+---
+
+### [Event 4: Fireside Chat with Dr. Werner Vogels](4.4-Event4/)<br>
+&emsp;**Tên sự kiện:** Fireside Chat with Dr. Werner Vogels<br>
+
+&emsp;**Thời gian:** 08:30 đến 12:00, ngày 02/10/2026<br>
+
+&emsp;**Địa điểm:** Bitexco Financial Tower, 2 Hải Triều, phường Sài Gòn, TP. Hồ Chí Minh<br>
+
+&emsp;**Vai trò trong sự kiện:** Người tham dự<br>
+
+&emsp;**Nội dung và giá trị:** Buổi trò chuyện với CTO của Amazon về cloud, AI và xây dựng hệ thống ở quy mô toàn cầu, kèm phần hỏi đáp. Buổi này giúp tôi nhìn các bài lab mạng và compute như bài tập để suy nghĩ chuyện gì xảy ra khi một phần hệ thống bị lỗi.

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Tôi tham gia Workforce Bootcamp, First Cloud AI Journey tại Amazon Web Services Việt Nam (lớp AWS092026) từ ngày 14/09/2026. Kỳ thực tập kéo dài đến 18/12/2026, nên trang này phản ánh những gì tôi đã làm tính đến 29/11/2026, hạn chót của dự án nhóm.
+Tôi tham gia Workforce Bootcamp, First Cloud AI Journey tại Amazon Web Services Việt Nam (lớp AWS092026) từ ngày 14/09/2026. Kỳ thực tập kéo dài đến 14/12/2026, nên trang này phản ánh những gì tôi đã làm tính đến 29/11/2026, hạn chót của dự án nhóm.
 
 ### Điểm xuất phát và hiện tại
 
@@ -14,7 +14,7 @@ Tôi bắt đầu với tư cách một sinh viên Kỹ thuật Phần mềm ch�
 
 Bốn tuần đầu lấp khoảng trống đó bằng các lab thực hành: IAM và MFA, AWS Budgets, VPC và Hybrid DNS, Transit Gateway, EC2, S3, CloudFront và AWS Backup. Khi dự án FCAJ Hackathon System bắt đầu ở tuần 5, tôi nhận vai trò Frontend. Vai trò này hóa ra gắn với cloud nhiều hơn tôi nghĩ. Tôi chọn S3 + CloudFront để host ở tuần 6, hiểu vì sao `VITE_API_URL` bị cố định lúc build, và sau đó xem lại cấu hình CloudFront private do Backend 2 dựng.
 
-Kết quả dễ thấy nhất của tôi nằm ở tuần 11: hai pull request được merge. [PR #31](https://github.com/nhatnhm1405/fcaj-hackathon-system/commit/237d654) đem đến landing page, logo và trang Our Team mang tên FCAJ. [PR #33](https://github.com/nhatnhm1405/fcaj-hackathon-system/commit/3760f17) làm mới dashboard của mọi vai trò, thêm helper giai đoạn event có test, bộ chọn giai đoạn demo cho coordinator và giao diện sáng. Ngoài dự án, tôi đăng hai blog về upload lên S3 và tham dự ba sự kiện. Chi tiết nằm trong [Worklog]({{< relref "1-Worklog" >}}), [Các bài blogs đã đăng]({{< relref "3-BlogsPosted" >}}) và [Các events đã tham gia]({{< relref "4-EventParticipated" >}}).
+Kết quả dễ thấy nhất của tôi nằm ở tuần 11: hai pull request được merge. [PR #31](https://github.com/nhatnhm1405/fcaj-hackathon-system/commit/237d654) đem đến landing page, logo và trang Our Team mang tên FCAJ. [PR #33](https://github.com/nhatnhm1405/fcaj-hackathon-system/commit/3760f17) làm mới dashboard của mọi vai trò, thêm helper giai đoạn event có test, bộ chọn giai đoạn demo cho coordinator và giao diện sáng. Ngoài dự án, tôi đăng hai blog về upload lên S3 và tham dự bốn sự kiện. Chi tiết nằm trong [Worklog]({{< relref "1-Worklog" >}}), [Các bài blogs đã đăng]({{< relref "3-BlogsPosted" >}}) và [Các events đã tham gia]({{< relref "4-EventParticipated" >}}).
 
 ### Bảng tự đánh giá
 
@@ -35,13 +35,13 @@ Kết quả dễ thấy nhất của tôi nằm ở tuần 11: hai pull request 
 
 ### Điều tôi làm tốt
 
-* **Test đi cùng tính năng.** Helper giai đoạn event và mascot đều có test Vitest, nên CI bảo vệ chúng khi người khác sửa code.
-* **Đọc trước khi làm.** Ở tuần 7 tôi đọc trạng thái job và contract trước, nên không tự đặt ra trạng thái mà API không bao giờ trả về.
-* **Blog gắn với dự án.** Cả hai chủ đề blog đều xuất phát từ câu hỏi tôi gặp khi làm phần upload file trong web app.
+* Test đi cùng tính năng. Helper giai đoạn event và mascot đều có test Vitest, nên CI bảo vệ chúng khi người khác sửa code.
+* Đọc trước khi làm. Ở tuần 7 tôi đọc trạng thái job và contract trước, nên không tự đặt ra trạng thái mà API không bao giờ trả về.
+* Blog gắn với dự án. Cả hai chủ đề blog đều xuất phát từ câu hỏi tôi gặp khi làm phần upload file trong web app.
 
 ### Điều tôi cần cải thiện
 
-* **Push nhỏ và thường xuyên.** Tôi giữ landing page và dashboard trên nhánh local khoảng hai tuần, khiến PR #33 chạm tới hơn 50 file. Từ giờ tôi muốn mở pull request hai hoặc ba ngày một lần, kể cả khi tính năng chưa xong, để nhóm review từng phần nhỏ.
-* **Nói ra mình đang làm gì.** Một bình luận ngắn trong GitHub issue cuối mỗi ngày làm việc ("đã xong", "tiếp theo", "đang vướng") đã có thể cho thấy tiến độ của tôi ở tuần 7 đến 10, khi chưa có commit nào.
-* **Hoàn thành phần cloud của vai trò.** Trước khi kết thúc thực tập, tôi muốn tự làm trọn một lần phát hành frontend: build với `VITE_API_URL` đúng, upload lên S3, invalidate CloudFront và kiểm tra trang trên domain thật.
-* **Hỏi sớm hơn.** Khi phụ thuộc vào API của bạn cùng nhóm, tôi nên xin mock response hoặc mốc thời gian ngay từ ngày đầu thay vì chờ đến khi xong.
+* Push nhỏ và thường xuyên. Tôi giữ landing page và dashboard trên nhánh local khoảng hai tuần, khiến PR #33 chạm tới hơn 50 file. Từ giờ tôi muốn mở pull request hai hoặc ba ngày một lần, kể cả khi tính năng chưa xong, để nhóm review từng phần nhỏ.
+* Nói ra mình đang làm gì. Một bình luận ngắn trong GitHub issue cuối mỗi ngày làm việc ("đã xong", "tiếp theo", "đang vướng") đã có thể cho thấy tiến độ của tôi ở tuần 7 đến 10, khi chưa có commit nào.
+* Hoàn thành phần cloud của vai trò. Trước khi kết thúc thực tập, tôi muốn tự làm trọn một lần phát hành frontend: build với `VITE_API_URL` đúng, upload lên S3, invalidate CloudFront và kiểm tra trang trên domain thật.
+* Hỏi sớm hơn. Khi phụ thuộc vào API của bạn cùng nhóm, tôi nên xin mock response hoặc mốc thời gian ngay từ ngày đầu thay vì chờ đến khi xong.

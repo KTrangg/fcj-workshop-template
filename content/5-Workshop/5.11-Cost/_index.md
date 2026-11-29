@@ -39,7 +39,7 @@ The two links cover the AWS infrastructure. SQS, Lambda, SES and SNS stay within
 | KMS | AWS managed keys | 0.00 | 0.00 |
 | CloudWatch | Logs, metrics, alarms | 2.00 | 4.00 |
 | ECR | About 1 GB of images | 0.10 | 0.10 |
-| DeepSeek API (external) | About USD 0.014 per job; 40 or 600 jobs | 0.55 | 8.28 |
+| DeepSeek API (external) | About USD 0.014 per job, 40 or 600 jobs | 0.55 | 8.28 |
 | **Total** | | **132.39** | **241.89** |
 
 - **Over 12 months** (9 off-season + 3 contest months): about **USD 1,917**.
@@ -51,11 +51,11 @@ The two links cover the AWS infrastructure. SQS, Lambda, SES and SNS stay within
 
 | Optimization | Effect |
 |---|---|
-| Stateless runtime stack (NAT, ALB, EC2) can be **deleted between sessions** and recreated in about 10 minutes | While studying, 4 h × 20 days with 1 instance costs about USD 41 / month instead of 126 |
+| Stateless runtime stack (NAT, ALB, EC2) can be **deleted between sessions** and recreated in about 10 minutes | While studying, 4 h x 20 days with 1 instance costs about USD 41 / month instead of 126 |
 | Seasonal switches: `DesiredCapacity`, `MultiAZ`, second NAT | Pay for high availability only during the contest |
 | S3 Gateway Endpoint | No NAT data charge for uploads and AI snapshots |
 | Lambda outside the VPC, triggered by SQS | No idle cost, no NAT traffic for model calls |
-| Graviton `db.t4g.micro`, burstable `t3.small` in standard credit mode | Right-sized for the load; no surprise CPU credit charges |
+| Graviton `db.t4g.micro`, burstable `t3.small` in standard credit mode | Right-sized for the load. No surprise CPU credit charges |
 | CloudFront always-free tier, long cache for hashed assets | Almost all static traffic served from the edge for free |
 | AWS managed KMS keys | No USD 1/month per customer key |
 | Log retention (Lambda 14 days, CloudTrail 90 days) | Logs do not grow forever |
@@ -64,6 +64,6 @@ The two links cover the AWS infrastructure. SQS, Lambda, SES and SNS stay within
 
 #### Further options
 
-- **Compute Savings Plan or Reserved Instance** for the database once the platform runs year-round (about 30–40 % less).
+- **Compute Savings Plan or Reserved Instance** for the database once the platform runs year-round (about 30-40 % less).
 - **NAT instance** (`t4g.nano`) instead of a NAT gateway outside the contest, at the cost of managing it.
-- **ECS Fargate** to drop the per-instance OS management; cost is similar at this size.
+- **ECS Fargate** to drop the per-instance OS management. Cost is similar at this size.
